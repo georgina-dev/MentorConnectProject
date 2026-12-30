@@ -1,3 +1,96 @@
+
+from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-# Create your models here.
+
+class User(AbstractUser):
+
+    class Role(models.TextChoices):
+        STUDENT = 'STUDENT', 'Student'
+        MENTOR = 'MENTOR', 'Mentor'
+        EXPERT = 'EXPERT', 'Expert'
+
+    email = models.EmailField(unique=True)
+
+    role = models.CharField(
+        max_length=10,
+        choices=Role.choices,
+        default=Role.STUDENT
+    )
+
+    date_created = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.username} - {self.get_role_display()}"
+
+class CommonProfile(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='common_profile'
+    )
+
+    location = models.CharField(
+        max_length=150,
+        blank=True
+    )
+
+    about = models.TextField(
+        blank=True
+    )
+
+    def __str__(self):
+        return f"{self.user.username} - Common Profile"
+class StudentProfile(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='student_profile'
+    )
+
+    institution = models.CharField(max_length=150)
+
+    programme = models.CharField(max_length=150)
+
+    study_level = models.CharField(max_length=30)
+
+    def __str__(self):
+        return f"{self.user.username} - Student Profile"
+
+
+class MentorProfile(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='mentor_profile'
+    )
+
+    profession = models.CharField(max_length=150)
+
+    organisation = models.CharField(max_length=150)
+
+    years_experience = models.PositiveIntegerField()
+
+    def __str__(self):
+        return f"{self.user.username} - Mentor Profile"
+
+
+class ExpertProfile(models.Model):
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='expert_profile'
+    )
+
+    expertise_area = models.CharField(max_length=150)
+
+    specialisation = models.CharField(max_length=200)
+
+    years_experience = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f"{self.user.username} - Expert Profile"

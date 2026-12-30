@@ -1,0 +1,61 @@
+
+<div class="discover-page">
+
+  <!-- Discover Introduction -->
+  <section class="discover-header">
+
+    <div class="intro-content">
+      <span class="section-label">EXPAND YOUR NETWORK</span>
+
+      <h1>Discover Your Next Connection</h1>
+
+      <p>
+        Connect with students, experienced mentors and industry experts.
+        Find people who inspire growth, share knowledge and create
+        meaningful opportunities.
+      </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="discover-search">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        type="text"
+        placeholder="Search by name, expertise, field or interest..."
+      />
+
+      <button type="button">Search</button>
+
+    </div>
+
+    <div class="search-suggestions">
+      <span>Popular searches:</span>
+      <a href="#">Software Development</a>
+      <a href="#">Artificial Intelligence</a>
+      <a href="#">Entrepreneurship</a>
+    </div>
+
+  </section>
+
+</div>
+
+<!-- Discover Content -->
+<section class="discover-content">
+
+  <app-discover-filters></app-discover-filters>
+
+  <div class="discover-results">
+    <h2>People You Can Connect With</h2>
+    <p>Explore people who share your interests and ambitions.</p>
+
+    <!-- profile cards -->
+    <div class="profile-grid">
+      @for (profile of profiles; track profile.name) {
+      <app-profile-card [profile]="profile"></app-profile-card>
+    }
+    </div>
+  </div>
+
+</section>

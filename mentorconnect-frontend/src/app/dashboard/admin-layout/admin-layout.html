@@ -1,0 +1,100 @@
+
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+
+    <div class="sidebar-brand">
+      <div class="brand-icon">M</div>
+      <div class="brand-text">
+        <h2>MentorConnect</h2>
+        <span>Administration</span>
+      </div>
+    </div>
+
+    <div class="sidebar-menu">
+
+      <div class="menu-section">
+        <span class="menu-heading">MAIN MENU</span>
+
+        @for (item of mainMenu; track item.label) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="menu-item">
+
+            <span class="menu-icon">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+
+          </a>
+        }
+      </div>
+
+      <div class="menu-section account-section">
+        <span class="menu-heading">ACCOUNT</span>
+
+        @for (item of accountMenu; track item.label) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="menu-item">
+
+            <span class="menu-icon">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+
+          </a>
+        }
+      </div>
+
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-avatar">AD</div>
+      <div class="admin-info">
+        <strong>{{ adminName }}</strong>
+        <span>{{ adminRole }}</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+
+    <!-- Top Header -->
+    <header class="admin-header">
+
+      <div class="header-left">
+        <span class="header-label">ADMINISTRATION</span>
+        <h2>Management Portal</h2>
+      </div>
+
+      <div class="header-right">
+
+        <button class="notification-btn" aria-label="Notifications">
+          ♧
+          <span class="notification-dot"></span>
+        </button>
+
+        <div class="header-profile">
+          <div class="profile-avatar">AD</div>
+          <div>
+            <strong>{{ adminName }}</strong>
+            <span>{{ adminRole }}</span>
+          </div>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Routed Page Content -->
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>

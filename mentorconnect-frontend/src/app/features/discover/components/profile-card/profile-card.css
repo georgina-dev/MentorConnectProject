@@ -1,0 +1,149 @@
+
+/* Profile Card */
+.profile-card {
+  background-color: #FFFFFF;
+  border: 1px solid #D9DED7;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(24, 63, 53, 0.08);
+}
+
+/* Profile Cover */
+.profile-cover {
+  height: 90px;
+  position: relative;
+  background: linear-gradient(135deg, #183F35, #527B68);
+}
+
+.role-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.role-badge.student {
+  background-color: #E5EFE9;
+  color: #245747;
+}
+
+.role-badge.mentor {
+  background-color: #F3F0E6;
+  color: #183F35;
+}
+
+.role-badge.expert {
+  background-color: #F1E8D5;
+  color: #80652D;
+}
+
+/* Profile Content */
+.profile-content {
+  padding: 0 20px 20px;
+}
+
+.profile-avatar {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -32px;
+  position: relative;
+  border: 4px solid #FFFFFF;
+  border-radius: 50%;
+  background-color: #C5A45D;
+  color: #183F35;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.profile-heading {
+  margin-top: 12px;
+}
+
+.profile-heading h3 {
+  color: #183F35;
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.profile-heading p {
+  color: #647067;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Description */
+.profile-description {
+  margin: 15px 0;
+  color: #647067;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Expertise Tags */
+.profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.profile-tags span {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background-color: #F3F0E6;
+  color: #245747;
+  font-size: 10px;
+}
+
+/* Profile Footer */
+.profile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #E8EBE6;
+}
+
+.location {
+  color: #647067;
+  font-size: 11px;
+}
+
+.connect-button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #183F35;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.connect-button:hover {
+  background-color: #245747;
+}
+
+:host {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+}
+
+.profile-card {
+  width: 100%;
+  box-sizing: border-box;
+}

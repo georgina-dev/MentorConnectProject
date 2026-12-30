@@ -1,0 +1,143 @@
+
+<div class="approvals-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Approvals</h1>
+      <p>Review and manage mentor and expert applications.</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon pending-icon">◷</div>
+      <div>
+        <span>Pending Applications</span>
+        <h2>{{ pendingCount }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon approved-icon">✓</div>
+      <div>
+        <span>Approved Applications</span>
+        <h2>{{ approvedCount }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon rejected-icon">✕</div>
+      <div>
+        <span>Rejected Applications</span>
+        <h2>{{ rejectedCount }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Applications Section -->
+  <section class="applications-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Application Requests</h2>
+        <p>Review the submitted applications below.</p>
+      </div>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="All">All Applications</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+    </div>
+
+    <!-- Applications Table -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Applicant</th>
+            <th>Role</th>
+            <th>Area of Expertise</th>
+            <th>Experience</th>
+            <th>Date Submitted</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (application of filteredApplications; track application.id) {
+            <tr>
+              <td>
+                <div class="applicant-info">
+                  <div class="avatar">{{ application.initials }}</div>
+                  <div>
+                    <strong>{{ application.name }}</strong>
+                    <small>{{ application.email }}</small>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <span class="role-label">{{ application.role }}</span>
+              </td>
+
+              <td>{{ application.expertise }}</td>
+
+              <td>{{ application.experience }}</td>
+
+              <td>{{ application.submitted }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [class.pending]="application.status === 'Pending'"
+                  [class.approved]="application.status === 'Approved'"
+                  [class.rejected]="application.status === 'Rejected'"
+                >
+                  {{ application.status }}
+                </span>
+              </td>
+
+              <td>
+                @if (application.status === 'Pending') {
+                  <div class="action-buttons">
+                    <button
+                      class="approve-btn"
+                      (click)="approveApplication(application.id)"
+                    >
+                      Approve
+                    </button>
+
+                    <button
+                      class="reject-btn"
+                      (click)="rejectApplication(application.id)"
+                    >
+                      Reject
+                    </button>
+                  </div>
+                } @else {
+                  <span class="action-completed">Reviewed</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-state">
+                No applications found for this status.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+</div>

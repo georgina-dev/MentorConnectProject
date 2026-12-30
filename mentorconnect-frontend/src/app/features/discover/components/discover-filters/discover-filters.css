@@ -1,0 +1,107 @@
+
+/* Filter Panel */
+.filters-panel {
+  width: 260px;
+  flex-shrink: 0;
+  padding: 22px;
+  background-color: #FFFFFF;
+  border: 1px solid #D9DED7;
+  border-radius: 12px;
+  height: fit-content;
+}
+
+/* Filter Header */
+.filters-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filters-header h2 {
+  color: #183F35;
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.filters-header p {
+  color: #647067;
+  font-size: 11px;
+  margin: 0;
+}
+
+.clear-button {
+  border: none;
+  background: none;
+  color: #245747;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-button:hover {
+  color: #C5A45D;
+}
+
+/* Filter Groups */
+.filter-group {
+  padding: 20px 0;
+  border-top: 1px solid #E8EBE6;
+}
+
+.filter-group h3 {
+  color: #183F35;
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+
+/* Filter Options */
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #647067;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-option:last-child {
+  margin-bottom: 0;
+}
+
+.filter-option input {
+  width: 15px;
+  height: 15px;
+  accent-color: #183F35;
+  cursor: pointer;
+}
+
+/* Institution Input */
+.institution-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #D9DED7;
+  border-radius: 7px;
+  outline: none;
+  color: #183F35;
+  font-size: 11px;
+}
+
+.institution-input:focus {
+  border-color: #789B78;
+}
+
+.institution-input::placeholder {
+  color: #929B94;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .filters-panel {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

@@ -5,6 +5,8 @@ ng serve (http://localhost:4200/)
 ~ Django (backend)
 -- first, activate virtual environment:
 .\.venv\Scripts\Activate.ps1
+-- *updated* version:
+.\mentorconnect-env\Scripts\Activate.ps1
 -- python manage.py runserver (http://127/0/0:8000/)
 
 -- slight change: (Django)
@@ -22,12 +24,28 @@ ng serve (http://localhost:4200/)
 ./mentorconnect-env/Scripts/python.exe -m pip freeze > requirements.txt
 python -m pip install -r requirements.txt
 
+default Django path -> http://127.0.0.1:8000/
+*-- Django paths: --*
+a) /api/accounts/register/
+b) 
 
 ~ PostgreSQL (database)
 -- start PostgreSQL server:
 & "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" start -D "C:\Program Files\PostgreSQL\18\data" -l "$env:TEMP\postgresql-startup.log"
 -- check server status:
  & "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" status -D "C:\Program Files\PostgreSQL\18\data"
+
+1. check PostgreSQL status
+Get-Service postgresql-x64-18
+
+2. start PostgreSQL
+Start-Service postgresql-x64-18
+
+3. stop PostgreSQL
+Stop-Service postgresql-x64-18
+
+4. restart PostgreSQL
+Restart-Service postgresql-x64-18
 
 Best order to start them:
 Postgre

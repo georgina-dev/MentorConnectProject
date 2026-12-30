@@ -1,0 +1,56 @@
+@if (profile) {
+<article class="profile-card">
+
+  <div class="profile-cover">
+
+    <span
+      class="role-badge"
+      [class.student]="profile.role === 'Student'"
+      [class.mentor]="profile.role === 'Mentor'"
+      [class.expert]="profile.role === 'Expert'">
+
+      {{ profile.role }}
+
+    </span>
+
+  </div>
+
+  <div class="profile-content">
+
+    <div class="profile-avatar">
+      {{ profile.initials }}
+    </div>
+
+    <div class="profile-heading">
+      <h3>{{ profile.name }}</h3>
+      <p>{{ profile.headline }}</p>
+    </div>
+
+    <div class="profile-description">
+      {{ profile.description }}
+    </div>
+
+    <div class="profile-tags">
+
+      @for (tag of profile.tags; track tag) {
+        <span>{{ tag }}</span>
+      }
+
+    </div>
+
+    <div class="profile-footer">
+
+      <span class="location">
+        {{ profile.location }}
+      </span>
+
+      <button type="button" class="connect-button">
+        Connect
+      </button>
+
+    </div>
+
+  </div>
+
+</article>
+}

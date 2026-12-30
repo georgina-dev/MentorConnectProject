@@ -1,0 +1,91 @@
+
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-brand">
+      <h2>MentorConnect</h2>
+    </div>
+
+    <div class="sidebar-account">
+      <div class="account-avatar">
+        {{ roleLabel().charAt(0) }}
+      </div>
+
+      <div>
+        <h3>{{ accountName() }}</h3>
+        <p>{{ roleLabel() }} Account</p>
+      </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="sidebar-nav">
+
+      <p class="nav-heading">MAIN MENU</p>
+
+      @for (item of mainMenu(); track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link">
+
+          {{ item.label }}
+
+        </a>
+      }
+
+      <p class="nav-heading account-heading">ACCOUNT</p>
+
+      @for (item of accountMenu; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="nav-link">
+
+          {{ item.label }}
+
+        </a>
+      }
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a (click)="signout()" class="sign-out">
+        Sign Out
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+
+    <header class="dashboard-topbar">
+
+      <div>
+        <h2>Dashboard</h2>
+        <p>Welcome back, {{ accountName() }}!</p>
+      </div>
+
+      <div class="topbar-user">
+        <span class="notification-icon">♧</span>
+
+        <div class="topbar-avatar">
+          {{ roleLabel().charAt(0) }}
+        </div>
+
+        <span>{{ accountName() }}</span>
+      </div>
+
+    </header>
+
+    <div class="dashboard-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>

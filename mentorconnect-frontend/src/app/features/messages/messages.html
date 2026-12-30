@@ -1,0 +1,151 @@
+
+<div class="messages-page">
+
+  <!-- Page Heading -->
+  <div class="messages-header">
+    <div>
+      <span class="section-label">STAY CONNECTED</span>
+      <h1>Messages</h1>
+      <p>Continue conversations and share ideas with your connections.</p>
+    </div>
+  </div>
+
+  <!-- Messaging Layout -->
+  <div class="messages-container">
+
+    <!-- Conversation Sidebar -->
+    <aside class="conversation-list">
+
+      <div class="conversation-heading">
+        <h2>Conversations</h2>
+        <span class="message-count">{{ conversations.length }}</span>
+      </div>
+
+      <div class="conversation-search">
+         <input
+            type="text"
+            placeholder="Search conversations..."
+            [(ngModel)]="searchTerm"
+         />
+      </div>
+
+      <div class="conversation-items">
+
+  @for (conversation of filteredConversations; track conversation.id) {
+
+    <div
+      class="conversation"
+      [class.active]="selectedConversation.id === conversation.id"
+      (click)="selectConversation(conversation)">
+
+      <div class="conversation-avatar">
+        {{ conversation.initials }}
+      </div>
+
+      <div class="conversation-details">
+
+        <div class="conversation-top">
+          <h3>{{ conversation.name }}</h3>
+          <span>{{ conversation.lastMessageTime }}</span>
+        </div>
+
+        <p>{{ conversation.lastMessage }}</p>
+
+      </div>
+
+    </div>
+
+  } @empty {
+
+    <div class="empty-conversations">
+      <div class="empty-icon">⌕</div>
+      <h3>No conversations found</h3>
+      <p>Try searching for another name.</p>
+    </div>
+
+  }
+
+</div>
+
+    </aside>
+
+    <!-- Chat Window -->
+    <section class="chat-window">
+
+      <!-- Chat Header -->
+      <div class="chat-header">
+
+        <div class="chat-person">
+
+          <div class="conversation-avatar">
+            {{ selectedConversation.initials }}
+          </div>
+
+          <div>
+            <h2>{{ selectedConversation.name }}</h2>
+            <span class="online-status">● Connected</span>
+          </div>
+
+        </div>
+
+        <button class="more-button" type="button">⋮</button>
+
+      </div>
+
+      <!-- Chat Messages -->
+      <div class="chat-body">
+
+        <div class="date-divider">
+          <span>Today</span>
+        </div>
+
+        @for (message of selectedConversation.messages; track $index) {
+
+          <div
+            class="message"
+            [class.received]="message.sender === 'received'"
+            [class.sent]="message.sender === 'sent'">
+
+            @if (message.sender === 'received') {
+              <div class="message-avatar">
+                {{ selectedConversation.initials }}
+              </div>
+            }
+
+            <div class="message-content">
+              <p>{{ message.text }}</p>
+              <span>{{ message.time }}</span>
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <!-- Message Composer -->
+      <div class="message-composer">
+
+      <input
+         type="text"
+         placeholder="Write a message..."
+         [(ngModel)]="newMessage"
+         (keyup.enter)="sendMessage()"
+      />
+
+      <button
+         type="button"
+         class="send-button"
+         (click)="sendMessage()">
+         Send
+      </button>
+
+      </div>
+
+
+    </section>
+
+  </div>
+
+</div>

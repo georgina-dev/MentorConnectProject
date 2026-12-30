@@ -1,0 +1,161 @@
+
+<main class="mentees-page">
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div>
+      <span class="section-label">MENTORSHIP MANAGEMENT</span>
+      <h1>My Mentees</h1>
+      <p>Keep track of your mentees, their development and mentorship progress.</p>
+    </div>
+
+    <button class="explore-button" (click)="viewRequests()">
+      <span>+</span> View Requests
+    </button>
+  </section>
+
+  <!-- Summary Cards -->
+  <section class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon green">♧</div>
+      <div>
+        <p>Total Mentees</p>
+        <h2>{{ totalMentees }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon gold">✦</div>
+      <div>
+        <p>Active Mentorships</p>
+        <h2>{{ activeMentorships }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon cream">✓</div>
+      <div>
+        <p>Completed Mentorships</p>
+        <h2>{{ completedMentorships }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Search and Filters -->
+  <section class="mentees-toolbar">
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search by name or area of interest..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="All">All Mentorships</option>
+      <option value="Active">Active</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+  </section>
+
+  <!-- Mentees List -->
+  <section class="mentees-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Your Mentees</h2>
+        <p>Monitor the progress of individuals you're mentoring.</p>
+      </div>
+
+      <span class="mentee-count">
+        {{ filteredMentees.length }} mentees
+      </span>
+    </div>
+
+    <div class="mentees-grid">
+
+      @for (mentee of filteredMentees; track mentee.id) {
+
+        <article class="mentee-card">
+
+          <div class="card-top">
+            <div class="avatar">
+              {{ mentee.initials }}
+            </div>
+
+            <span class="status-badge"
+              [class.active-badge]="mentee.status === 'Active'"
+              [class.completed-badge]="mentee.status === 'Completed'">
+              {{ mentee.status }}
+            </span>
+          </div>
+
+          <div class="mentee-info">
+            <h3>{{ mentee.name }}</h3>
+            <p class="programme">{{ mentee.programme }}</p>
+            <p class="institution">{{ mentee.institution }}</p>
+          </div>
+
+          <!-- Mentorship Progress -->
+          <div class="progress-section">
+            <div class="progress-heading">
+              <span>Mentorship Progress</span>
+              <strong>{{ mentee.progress }}%</strong>
+            </div>
+
+            <div class="progress-track">
+              <div
+                class="progress-fill"
+                [style.width.%]="mentee.progress">
+              </div>
+            </div>
+          </div>
+
+          <div class="mentee-details">
+            <div>
+              <span>Sessions Completed</span>
+              <strong>{{ mentee.sessionsCompleted }}</strong>
+            </div>
+
+            <div>
+              <span>Next Session</span>
+              <strong>{{ mentee.nextSession }}</strong>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button
+              class="message-button"
+              (click)="messageMentee(mentee)">
+              Message
+            </button>
+
+            <button
+              class="view-button"
+              (click)="viewMenteeProfile(mentee)">
+              View Profile
+            </button>
+          </div>
+
+        </article>
+
+      }
+
+      @if (filteredMentees.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">♧</div>
+          <h3>No mentees found</h3>
+          <p>Try changing your search or filter criteria.</p>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+</main>

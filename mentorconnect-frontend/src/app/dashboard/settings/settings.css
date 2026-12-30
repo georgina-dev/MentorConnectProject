@@ -1,0 +1,275 @@
+
+.settings-page {
+  color: #34483e;
+}
+
+.settings-header {
+  margin-bottom: 28px;
+}
+
+.settings-header h1 {
+  color: #183f35;
+  font-size: 26px;
+  margin: 0 0 7px;
+}
+
+.settings-header p {
+  color: #647067;
+  font-size: 14px;
+  margin: 0;
+}
+
+.settings-container {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+/* Sidebar */
+
+.settings-sidebar,
+.settings-content {
+  background: #ffffff;
+  border: 1px solid #e8ebe6;
+  border-radius: 12px;
+}
+
+.settings-sidebar {
+  padding: 20px 15px;
+}
+
+.settings-sidebar h3 {
+  font-size: 13px;
+  color: #647067;
+  margin: 0 0 15px 10px;
+}
+
+.settings-sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #526258;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: 0.2s;
+}
+
+.settings-sidebar button:hover {
+  background: #f3f0e6;
+}
+
+.settings-sidebar button.active {
+  background: #eaf0eb;
+  color: #183f35;
+  font-weight: 600;
+}
+
+.settings-sidebar button span {
+  font-size: 16px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: #e8ebe6;
+  margin: 15px 0;
+}
+
+.settings-sidebar button.danger-link {
+  color: #b54747;
+}
+
+.settings-sidebar button.danger-link.active {
+  background: #fff0f0;
+}
+
+/* Content */
+
+.settings-content {
+  min-height: 480px;
+  padding: 30px;
+}
+
+.section-heading {
+  border-bottom: 1px solid #e8ebe6;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  color: #183f35;
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.section-heading p {
+  color: #647067;
+  font-size: 13px;
+  margin: 0;
+}
+
+.settings-form {
+  max-width: 600px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: #34483e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d9ded7;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #34483e;
+  font-size: 13px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #789b78;
+  box-shadow: 0 0 0 3px rgba(120, 155, 120, 0.12);
+}
+
+/* Toggle Settings */
+
+.toggle-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #edf0ec;
+}
+
+.toggle-setting h4 {
+  color: #34483e;
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.toggle-setting p {
+  color: #647067;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.toggle-setting input {
+  width: 17px;
+  height: 17px;
+  accent-color: #183f35;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+
+.primary-button {
+  margin-top: 20px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #183f35;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary-button:hover {
+  background: #245747;
+}
+
+/* Danger Zone */
+
+.danger-card {
+  border: 1px solid #f0d4d4;
+  background: #fffafa;
+  border-radius: 9px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.danger-card h3 {
+  color: #a63838;
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.danger-card p {
+  color: #647067;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.danger-button {
+  padding: 10px 16px;
+  border: 1px solid #c94b4b;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #b54747;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.danger-button:hover {
+  background: #fff0f0;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .settings-container {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .settings-sidebar h3,
+  .sidebar-divider {
+    display: none;
+  }
+
+  .settings-sidebar button {
+    width: auto;
+    flex: 1 1 140px;
+  }
+}
+
+@media (max-width: 550px) {
+  .settings-content {
+    padding: 20px;
+  }
+
+  .settings-sidebar button {
+    flex: 1 1 100%;
+  }
+}

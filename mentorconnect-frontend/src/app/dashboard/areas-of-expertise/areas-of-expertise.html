@@ -1,0 +1,167 @@
+<div class="expertise-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">PROFESSIONAL PROFILE</span>
+      <h1>Areas of Expertise</h1>
+      <p>Showcase your knowledge, skills and professional specialisations.</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      <span>+</span> Add Expertise
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon expertise-icon">✦</div>
+      <div>
+        <p>Total Expertise Areas</p>
+        <h2>{{ expertiseAreas.length }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon skills-icon">✓</div>
+      <div>
+        <p>Skills Listed</p>
+        <h2>{{ totalSkills }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Add/Edit Form -->
+  <div class="expertise-form" *ngIf="showForm">
+
+    <div class="form-header">
+      <div>
+        <h2>{{ editingId ? 'Edit Expertise Area' : 'Add Expertise Area' }}</h2>
+        <p>Provide details about your professional expertise.</p>
+      </div>
+
+      <button class="close-btn" (click)="closeForm()">×</button>
+    </div>
+
+    <form (ngSubmit)="saveExpertise()">
+
+      <div class="form-group">
+        <label>Expertise Title</label>
+        <input
+          type="text"
+          name="title"
+          [(ngModel)]="formData.title"
+          placeholder="e.g. Data Science"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label>Category</label>
+        <select
+          name="category"
+          [(ngModel)]="formData.category"
+          required>
+          <option value="">Select a category</option>
+          <option value="Technology">Technology</option>
+          <option value="Business">Business</option>
+          <option value="Science">Science</option>
+          <option value="Finance">Finance</option>
+          <option value="Education">Education</option>
+          <option value="Creative Arts">Creative Arts</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          name="description"
+          [(ngModel)]="formData.description"
+          rows="4"
+          placeholder="Describe your knowledge and experience in this area..."
+          required>
+        </textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Skills (separate with commas)</label>
+        <input
+          type="text"
+          name="skills"
+          [(ngModel)]="formData.skills"
+          placeholder="e.g. Python, Machine Learning, SQL"
+          required>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" (click)="closeForm()">
+          Cancel
+        </button>
+
+        <button type="submit" class="save-btn">
+          {{ editingId ? 'Save Changes' : 'Add Expertise' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Expertise Areas -->
+  <div class="section-heading">
+    <div>
+      <h2>Your Expertise</h2>
+      <p>Manage the professional areas you offer guidance in.</p>
+    </div>
+  </div>
+
+  <div class="expertise-grid">
+
+    <div class="expertise-card" *ngFor="let area of expertiseAreas">
+
+      <div class="card-top">
+        <div class="expertise-symbol">✦</div>
+
+        <div class="card-menu">
+          <button (click)="editExpertise(area)">Edit</button>
+          <button class="delete-action" (click)="deleteExpertise(area.id)">
+            Remove
+          </button>
+        </div>
+      </div>
+
+      <span class="category-badge">{{ area.category }}</span>
+
+      <h3>{{ area.title }}</h3>
+
+      <p class="description">{{ area.description }}</p>
+
+      <div class="skills-section">
+        <span class="detail-label">KEY SKILLS</span>
+
+        <div class="skills-list">
+          <span class="skill-tag" *ngFor="let skill of area.skills">
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="expertiseAreas.length === 0">
+    <div class="empty-icon">✦</div>
+    <h3>No expertise areas added yet</h3>
+    <p>Start showcasing your professional knowledge and skills.</p>
+
+    <button class="add-btn" (click)="openAddForm()">
+      + Add Your First Expertise
+    </button>
+  </div>
+
+</div>

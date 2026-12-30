@@ -1,0 +1,175 @@
+
+<div class="learning-page">
+
+  <!-- Page Header -->
+  <div class="learning-header">
+    <div>
+      <h1>My Learning</h1>
+      <p>Manage your mentorships, sessions and learning journey.</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="learning-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon green">👥</div>
+      <div>
+        <h2>{{ summary.activeMentorships }}</h2>
+        <p>Active Mentorships</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon gold">📅</div>
+      <div>
+        <h2>{{ summary.upcomingSessions }}</h2>
+        <p>Upcoming Sessions</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon blue">📚</div>
+      <div>
+        <h2>{{ summary.learningActivities }}</h2>
+        <p>Learning Activities</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon purple">✓</div>
+      <div>
+        <h2>{{ summary.completedSessions }}</h2>
+        <p>Completed Sessions</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mentors and Experts -->
+  <section class="learning-section">
+
+    <div class="section-header">
+      <div>
+        <h2>My Mentors & Experts</h2>
+        <p>People supporting your learning journey.</p>
+      </div>
+
+      <a routerLink="/dashboard/discover">Discover More</a>
+    </div>
+
+    <div class="mentor-grid">
+
+      @for (mentor of mentors; track mentor.name) {
+
+        <div class="mentor-card">
+
+          <div class="mentor-avatar">
+            {{ mentor.initials }}
+          </div>
+
+          <div class="mentor-info">
+            <h3>{{ mentor.name }}</h3>
+            <span class="mentor-role">{{ mentor.role }}</span>
+            <p>{{ mentor.expertise }}</p>
+          </div>
+
+          <span
+            class="status-badge"
+            [class.active]="mentor.status === 'Active'"
+            [class.pending]="mentor.status === 'Pending'">
+            {{ mentor.status }}
+          </span>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Upcoming Sessions -->
+  <section class="learning-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Upcoming Sessions</h2>
+        <p>Keep track of your scheduled learning sessions.</p>
+      </div>
+    </div>
+
+    <div class="sessions-list">
+
+      @for (session of upcomingSessions; track session.title) {
+
+        <div class="session-card">
+
+          <div class="session-date">
+            <span>{{ session.date.split(',')[0] }}</span>
+            <strong>{{ session.time }}</strong>
+          </div>
+
+          <div class="session-info">
+            <h3>{{ session.title }}</h3>
+            <p>With {{ session.mentor }}</p>
+            <span>{{ session.type }}</span>
+          </div>
+
+          <button type="button" class="session-button">
+            View Details
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Learning Activities -->
+  <section class="learning-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Learning Progress</h2>
+        <p>Track your progress across different learning areas.</p>
+      </div>
+    </div>
+
+    <div class="activities-grid">
+
+      @for (activity of activities; track activity.title) {
+
+        <div class="activity-card">
+
+          <span class="activity-category">
+            {{ activity.category }}
+          </span>
+
+          <h3>{{ activity.title }}</h3>
+
+          <p>{{ activity.description }}</p>
+
+          <div class="progress-info">
+            <span>Progress</span>
+            <strong>{{ activity.progress }}%</strong>
+          </div>
+
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              [style.width.%]="activity.progress">
+            </div>
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>

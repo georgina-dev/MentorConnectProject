@@ -1,0 +1,221 @@
+
+<div class="sessions-page">
+
+  <!-- Page Header -->
+  <div class="sessions-header">
+    <div>
+      <h1>My Sessions</h1>
+      <p>
+        Manage your {{ roleLabel.toLowerCase() }} sessions and
+        learning engagements.
+      </p>
+    </div>
+
+    <button class="schedule-button" type="button">
+      + Schedule Session
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="sessions-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon green">📅</div>
+      <div>
+        <h2>{{ summary.upcoming }}</h2>
+        <p>Upcoming Sessions</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon gold">⏳</div>
+      <div>
+        <h2>{{ summary.pending }}</h2>
+        <p>Pending Requests</p>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon blue">✓</div>
+      <div>
+        <h2>{{ summary.completed }}</h2>
+        <p>Completed Sessions</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Upcoming Sessions -->
+  <section class="sessions-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Upcoming Sessions</h2>
+        <p>Your confirmed and scheduled engagements.</p>
+      </div>
+    </div>
+
+    <div class="session-list">
+
+      @for (session of upcomingSessions; track session.id) {
+
+        <div class="session-card">
+
+          <div class="session-avatar">
+            {{ session.initials }}
+          </div>
+
+          <div class="session-details">
+
+            <h3>{{ session.title }}</h3>
+
+            <p>
+              {{ participantLabel }}:
+              {{ session.participant }}
+            </p>
+
+            <div class="session-meta">
+              <span>📅 {{ session.date }}</span>
+              <span>🕒 {{ session.time }}</span>
+              <span>⏱ {{ session.duration }}</span>
+            </div>
+
+          </div>
+
+          <div class="session-actions">
+
+            <span
+              class="status-badge"
+              [class.confirmed]="session.status === 'Confirmed'"
+              [class.pending]="session.status === 'Pending'">
+              {{ session.status }}
+            </span>
+
+            <button type="button" class="view-button">
+              View Details
+            </button>
+
+          </div>
+
+        </div>
+
+      } @empty {
+        <div class="empty-state">
+          <p>No upcoming sessions at the moment.</p>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Pending Requests -->
+  <section class="sessions-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Pending Requests</h2>
+        <p>Review and respond to incoming session requests.</p>
+      </div>
+    </div>
+
+    <div class="request-list">
+
+      @for (request of pendingRequests; track request.id) {
+
+        <div class="request-card">
+
+          <div class="session-avatar">
+            {{ request.initials }}
+          </div>
+
+          <div class="request-details">
+
+            <h3>{{ request.title }}</h3>
+
+            <p>
+              {{ participantLabel }}:
+              {{ request.participant }}
+            </p>
+
+            <div class="session-meta">
+              <span>📅 {{ request.date }}</span>
+              <span>🕒 {{ request.time }}</span>
+            </div>
+
+          </div>
+
+          <div class="request-actions">
+
+            <button
+              type="button"
+              class="accept-button"
+              (click)="acceptRequest(request.id)">
+              Accept
+            </button>
+
+            <button
+              type="button"
+              class="decline-button"
+              (click)="declineRequest(request.id)">
+              Decline
+            </button>
+
+          </div>
+
+        </div>
+
+      } @empty {
+        <div class="empty-state">
+          <p>You have no pending session requests.</p>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Completed Sessions -->
+  <section class="sessions-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Session History</h2>
+        <p>Review your previously completed sessions.</p>
+      </div>
+    </div>
+
+    <div class="history-list">
+
+      @for (session of completedSessions; track session.id) {
+
+        <div class="history-card">
+
+          <div class="history-icon">✓</div>
+
+          <div class="history-details">
+            <h3>{{ session.title }}</h3>
+
+            <p>
+              {{ participantLabel }}:
+              {{ session.participant }}
+            </p>
+
+            <span>{{ session.date }} · {{ session.duration }}</span>
+          </div>
+
+          <span class="completed-badge">Completed</span>
+
+        </div>
+
+      } @empty {
+        <div class="empty-state">
+          <p>No completed sessions yet.</p>
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+</div>

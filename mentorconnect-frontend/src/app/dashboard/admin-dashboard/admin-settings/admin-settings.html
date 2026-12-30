@@ -1,0 +1,292 @@
+
+<div class="admin-settings-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Admin Settings</h1>
+      <p>Configure platform preferences, user access and security.</p>
+    </div>
+
+    <button class="save-btn" (click)="saveChanges()">
+      Save Changes
+    </button>
+  </div>
+
+  @if (savedMessage) {
+    <div class="success-message">
+      <span>✓</span>
+      {{ savedMessage }}
+    </div>
+  }
+
+  <!-- General Settings -->
+  <section class="settings-card">
+    <div class="section-heading">
+      <div class="section-icon">⚙</div>
+      <div>
+        <h2>General Settings</h2>
+        <p>Manage the basic information about your platform.</p>
+      </div>
+    </div>
+
+    <div class="settings-fields">
+      <div class="form-group">
+        <label for="platformName">Platform Name</label>
+        <input
+          id="platformName"
+          type="text"
+          [(ngModel)]="platformName"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="contactEmail">Contact Email</label>
+        <input
+          id="contactEmail"
+          type="email"
+          [(ngModel)]="contactEmail"
+        />
+      </div>
+
+      <div class="form-group full-width">
+        <label for="platformDescription">Platform Description</label>
+        <textarea
+          id="platformDescription"
+          rows="3"
+          [(ngModel)]="platformDescription"
+        ></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Management -->
+  <section class="settings-card">
+    <div class="section-heading">
+      <div class="section-icon">♙</div>
+      <div>
+        <h2>User Management</h2>
+        <p>Control registration and account approval preferences.</p>
+      </div>
+    </div>
+
+    <div class="settings-options">
+
+      <div class="setting-row">
+        <div>
+          <strong>Allow New Registrations</strong>
+          <p>Allow new users to create accounts on the platform.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="allowRegistration" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Require Account Approval</strong>
+          <p>Require administrator approval for applicable new accounts.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="requireApproval" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Student Registration</strong>
+          <p>Allow students to register on MentorConnect.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="allowStudentRegistration" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Mentor Registration</strong>
+          <p>Allow professionals to apply as mentors.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="allowMentorRegistration" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Expert Registration</strong>
+          <p>Allow experienced professionals to apply as experts.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="allowExpertRegistration" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Notification Settings -->
+  <section class="settings-card">
+    <div class="section-heading">
+      <div class="section-icon">♧</div>
+      <div>
+        <h2>Notification Settings</h2>
+        <p>Choose which platform events should generate administrative alerts.</p>
+      </div>
+    </div>
+
+    <div class="settings-options">
+
+      <div class="setting-row">
+        <div>
+          <strong>Email Notifications</strong>
+          <p>Enable administrative email notifications.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="emailNotifications" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>New Registration Alerts</strong>
+          <p>Receive alerts when new users register.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="newRegistrationAlerts" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Application Alerts</strong>
+          <p>Receive notifications when mentors or experts submit applications.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="applicationAlerts" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Session Alerts</strong>
+          <p>Receive notifications about scheduled sessions.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="sessionAlerts" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Security Settings -->
+  <section class="settings-card">
+    <div class="section-heading">
+      <div class="section-icon">♙</div>
+      <div>
+        <h2>Security Settings</h2>
+        <p>Configure basic account security requirements.</p>
+      </div>
+    </div>
+
+    <div class="settings-options">
+
+      <div class="setting-row">
+        <div>
+          <strong>Enforce Strong Passwords</strong>
+          <p>Require users to create passwords that meet stronger security standards.</p>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="enforceStrongPasswords" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-fields security-fields">
+        <div class="form-group">
+          <label for="sessionTimeout">Session Timeout</label>
+          <select id="sessionTimeout" [(ngModel)]="sessionTimeout">
+            <option [ngValue]="15">15 minutes</option>
+            <option [ngValue]="30">30 minutes</option>
+            <option [ngValue]="60">1 hour</option>
+            <option [ngValue]="120">2 hours</option>
+          </select>
+          <small>How long an inactive user session can remain open.</small>
+        </div>
+
+        <div class="form-group">
+          <label for="maxLoginAttempts">Maximum Login Attempts</label>
+          <select id="maxLoginAttempts" [(ngModel)]="maxLoginAttempts">
+            <option [ngValue]="3">3 attempts</option>
+            <option [ngValue]="5">5 attempts</option>
+            <option [ngValue]="10">10 attempts</option>
+          </select>
+          <small>Maximum unsuccessful login attempts before additional restrictions.</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Maintenance Settings -->
+  <section class="settings-card maintenance-card">
+    <div class="section-heading">
+      <div class="section-icon">⚠</div>
+      <div>
+        <h2>Maintenance Mode</h2>
+        <p>Temporarily restrict access while platform maintenance is being performed.</p>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Enable Maintenance Mode</strong>
+        <p>When enabled, regular users may be prevented from accessing the platform.</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="maintenanceMode" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    @if (maintenanceMode) {
+      <div class="maintenance-warning">
+        <strong>Maintenance mode is enabled.</strong>
+        <p>
+          This setting is currently a frontend demonstration.
+          It will not restrict actual platform access until connected to Django.
+        </p>
+      </div>
+    }
+  </section>
+
+  <!-- Bottom Save Button -->
+  <div class="bottom-actions">
+    <button class="save-btn" (click)="saveChanges()">
+      Save Changes
+    </button>
+  </div>
+
+</div>

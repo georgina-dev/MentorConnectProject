@@ -1,0 +1,171 @@
+
+<div class="user-management">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="welcome-label">ADMINISTRATION</span>
+      <h1>User Management</h1>
+      <p>Manage and monitor all registered MentorConnect users.</p>
+    </div>
+
+    <button class="add-user-btn">
+      <span>+</span>
+      Add New User
+    </button>
+  </div>
+
+  <!-- User Statistics -->
+  <section class="user-stats">
+
+    <div class="stat-card">
+      <div class="stat-icon">♙</div>
+      <div>
+        <span>Total Users</span>
+        <h2>{{ totalUsers }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon active-icon">✓</div>
+      <div>
+        <span>Active Users</span>
+        <h2>{{ activeUsers }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending-icon">◷</div>
+      <div>
+        <span>Pending Users</span>
+        <h2>{{ pendingUsers }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon suspended-icon">!</div>
+      <div>
+        <span>Suspended Users</span>
+        <h2>{{ suspendedUsers }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- User Directory -->
+  <section class="users-panel">
+
+    <div class="panel-heading">
+      <div>
+        <h2>All Users</h2>
+        <p>View and manage registered platform accounts.</p>
+      </div>
+
+      <span class="user-count">
+        {{ filteredUsers.length }} users
+      </span>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="filter-toolbar">
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          [(ngModel)]="searchTerm"
+          placeholder="Search by name or email..."
+        />
+      </div>
+
+      <select [(ngModel)]="selectedRole">
+        <option value="All">All Roles</option>
+        <option value="Student">Students</option>
+        <option value="Mentor">Mentors</option>
+        <option value="Expert">Experts</option>
+      </select>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="All">All Statuses</option>
+        <option value="Active">Active</option>
+        <option value="Pending">Pending</option>
+        <option value="Suspended">Suspended</option>
+      </select>
+
+    </div>
+
+    <!-- Users Table -->
+    <div class="table-container">
+
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Date Joined</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (user of filteredUsers; track user.id) {
+            <tr>
+
+              <td>
+                <div class="user-cell">
+                  <div class="user-avatar">
+                    {{ user.initials }}
+                  </div>
+
+                  <div class="user-details">
+                    <strong>{{ user.name }}</strong>
+                    <span>{{ user.email }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <span class="role-label" [class]="user.role.toLowerCase()">
+                  {{ user.role }}
+                </span>
+              </td>
+
+              <td>{{ user.joined }}</td>
+
+              <td>
+                <span
+                  class="status-badge"
+                  [class]="user.status.toLowerCase()">
+                  {{ user.status }}
+                </span>
+              </td>
+
+              <td>
+                <button class="action-btn" aria-label="More user actions">
+                  ⋮
+                </button>
+              </td>
+
+            </tr>
+          }
+
+          @if (filteredUsers.length === 0) {
+            <tr>
+              <td colspan="5" class="empty-state">
+                No users match your search or selected filters.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredUsers.length }} of {{ totalUsers }} users
+    </div>
+
+  </section>
+
+</div>

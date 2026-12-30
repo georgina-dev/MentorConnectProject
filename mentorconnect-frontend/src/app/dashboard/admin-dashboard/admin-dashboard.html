@@ -1,0 +1,148 @@
+
+<div class="admin-dashboard">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <span class="welcome-label">ADMINISTRATION</span>
+      <h1>Admin Dashboard</h1>
+      <p>Welcome back! Here's what's happening across MentorConnect.</p>
+    </div>
+
+    <button class="report-btn">
+      <span>↓</span>
+      Generate Report
+    </button>
+  </div>
+
+  <!-- Overview Statistics -->
+  <section class="stats-section">
+    <div class="section-heading">
+      <h2>Platform Overview</h2>
+      <span>Current platform statistics</span>
+    </div>
+
+    <div class="stats-grid">
+      @for (stat of stats; track stat.title) {
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon">{{ stat.icon }}</span>
+            <span class="stat-indicator">Overview</span>
+          </div>
+
+          <h3>{{ stat.value | number }}</h3>
+          <p class="stat-title">{{ stat.title }}</p>
+          <span class="stat-description">{{ stat.description }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Main Dashboard Content -->
+  <div class="dashboard-grid">
+
+    <!-- Recent Activity -->
+    <section class="dashboard-panel activity-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Recent Activity</h2>
+          <p>Latest activities across the platform</p>
+        </div>
+        <button class="text-btn">View All</button>
+      </div>
+
+      <div class="activity-list">
+        @for (activity of recentActivities; track activity.user) {
+          <div class="activity-item">
+            <div class="activity-avatar">
+              {{ activity.initials }}
+            </div>
+
+            <div class="activity-details">
+              <h3>{{ activity.user }}</h3>
+              <p>{{ activity.action }}</p>
+              <span>{{ activity.date }}</span>
+            </div>
+
+            <span class="activity-category">
+              {{ activity.category }}
+            </span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Pending Approvals -->
+    <section class="dashboard-panel approvals-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Pending Approvals</h2>
+          <p>Applications awaiting review</p>
+        </div>
+        <span class="pending-count">{{ pendingApprovals.length }}</span>
+      </div>
+
+      <div class="approval-list">
+        @for (approval of pendingApprovals; track approval.name) {
+          <div class="approval-item">
+            <div class="approval-info">
+              <div class="approval-avatar">
+                {{ approval.name.charAt(0) }}
+              </div>
+
+              <div>
+                <h3>{{ approval.name }}</h3>
+                <p>{{ approval.role }} · {{ approval.submitted }}</p>
+              </div>
+            </div>
+
+            <button class="review-btn">Review</button>
+          </div>
+        }
+      </div>
+
+      <button class="view-approvals-btn">
+        View All Applications
+      </button>
+    </section>
+
+  </div>
+
+  <!-- Quick Actions -->
+  <section class="quick-actions-section">
+    <div class="section-heading">
+      <h2>Quick Actions</h2>
+      <span>Common administrative tasks</span>
+    </div>
+
+    <div class="quick-actions-grid">
+      <button class="quick-action-card">
+        <span class="action-icon">♙</span>
+        <span>
+          <strong>Manage Users</strong>
+          <small>View and manage platform users</small>
+        </span>
+        <span class="action-arrow">→</span>
+      </button>
+
+      <button class="quick-action-card">
+        <span class="action-icon">✓</span>
+        <span>
+          <strong>Review Applications</strong>
+          <small>Check pending mentor and expert applications</small>
+        </span>
+        <span class="action-arrow">→</span>
+      </button>
+
+      <button class="quick-action-card">
+        <span class="action-icon">▤</span>
+        <span>
+          <strong>View Reports</strong>
+          <small>Explore platform statistics and reports</small>
+        </span>
+        <span class="action-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+</div>

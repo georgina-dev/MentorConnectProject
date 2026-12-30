@@ -1,0 +1,217 @@
+<section class="welcome-section">
+  <div class="welcome-text">
+    <span class="welcome-label">MENTOR DASHBOARD</span>
+
+    <h1>Welcome back, Mentor Name!</h1>
+
+    <p>
+      Your experience can make a difference.
+      Here's an overview of your mentoring activities and connections.
+    </p>
+  </div>
+</section>
+
+<!-- Mentor Summary Cards -->
+<section class="summary-cards">
+
+  <div class="summary-card">
+    <div class="summary-icon">♧</div>
+    <div class="summary-details">
+      <span>Active Mentees</span>
+      <h2>8</h2>
+      <p>Students you're mentoring</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon">✉</div>
+    <div class="summary-details">
+      <span>Pending Requests</span>
+      <h2>4</h2>
+      <p>Requests awaiting response</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon">◷</div>
+    <div class="summary-details">
+      <span>Upcoming Sessions</span>
+      <h2>3</h2>
+      <p>Scheduled mentoring sessions</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon">✓</div>
+    <div class="summary-details">
+      <span>Completed Sessions</span>
+      <h2>15</h2>
+      <p>Sessions successfully completed</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- My Mentees -->
+<section class="mentees-section">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">YOUR COMMUNITY</span>
+      <h2>My Mentees</h2>
+      <p>Keep track of the students you're currently mentoring.</p>
+    </div>
+
+    <a routerLink="/dashboard/mentor/mentees" class="view-all">
+      View all
+    </a>
+  </div>
+
+  <div class="mentee-cards">
+
+    <div class="mentee-card">
+      <div class="mentee-avatar">J</div>
+      <h3>James Kamau</h3>
+      <span class="mentee-programme">Computer Science Student</span>
+      <p>Interested in Web Development</p>
+      <span class="mentee-status">Active Mentee</span>
+    </div>
+
+    <div class="mentee-card">
+      <div class="mentee-avatar">M</div>
+      <h3>Mary Achieng</h3>
+      <span class="mentee-programme">Business Administration Student</span>
+      <p>Interested in Entrepreneurship</p>
+      <span class="mentee-status">Active Mentee</span>
+    </div>
+
+    <div class="mentee-card">
+      <div class="mentee-avatar">B</div>
+      <h3>Brian Otieno</h3>
+      <span class="mentee-programme">Information Technology Student</span>
+      <p>Interested in Software Engineering</p>
+      <span class="mentee-status">Active Mentee</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Mentorship Requests -->
+<section class="requests-section">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">NEW OPPORTUNITIES</span>
+      <h2>Mentorship Requests</h2>
+      <p>Students who would like to learn from your experience.</p>
+    </div>
+
+    <a routerLink="/dashboard/mentor/requests" class="view-all">
+      View all
+    </a>
+  </div>
+
+  <div class="request-list">
+
+    <div class="request-card">
+      <div class="request-avatar">S</div>
+
+      <div class="request-details">
+        <h3>Sarah Njeri</h3>
+        <p>Computer Science Student</p>
+        <span>Interested in Software Development</span>
+        <small>Requested 2 hours ago</small>
+      </div>
+
+      <div class="request-actions">
+        <button class="accept-button">Accept</button>
+        <button class="decline-button">Decline</button>
+      </div>
+    </div>
+
+    <div class="request-card">
+      <div class="request-avatar">P</div>
+
+      <div class="request-details">
+        <h3>Peter Maina</h3>
+        <p>Information Technology Student</p>
+        <span>Interested in Cloud Computing</span>
+        <small>Requested yesterday</small>
+      </div>
+
+      <div class="request-actions">
+        <button class="accept-button">Accept</button>
+        <button class="decline-button">Decline</button>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Upcoming Sessions -->
+<section class="sessions-section">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">YOUR SCHEDULE</span>
+      <h2>Upcoming Sessions</h2>
+      <p>Keep track of your scheduled mentoring meetings.</p>
+    </div>
+
+    <a routerLink="/dashboard/mentor/sessions" class="view-all">
+      View all
+    </a>
+  </div>
+
+  <div class="session-list">
+
+    <div class="session-card">
+      <div class="session-date">
+        <span>DEC</span>
+        <strong>02</strong>
+      </div>
+
+      <div class="session-details">
+        <h3>Career Guidance Session</h3>
+        <p>With James Kamau</p>
+        <span>10:00 AM · Online</span>
+      </div>
+
+      <span class="session-status">Upcoming</span>
+    </div>
+
+    <div class="session-card">
+      <div class="session-date">
+        <span>DEC</span>
+        <strong>05</strong>
+      </div>
+
+      <div class="session-details">
+        <h3>Web Development Mentorship</h3>
+        <p>With Mary Achieng</p>
+        <span>2:00 PM · Online</span>
+      </div>
+
+      <span class="session-status">Upcoming</span>
+    </div>
+
+    <div class="session-card">
+      <div class="session-date">
+        <span>DEC</span>
+        <strong>09</strong>
+      </div>
+
+      <div class="session-details">
+        <h3>Software Engineering Discussion</h3>
+        <p>With Brian Otieno</p>
+        <span>11:00 AM · Online</span>
+      </div>
+
+      <span class="session-status">Upcoming</span>
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,307 @@
+
+<div class="settings-page">
+
+  <!-- Page Header -->
+  <div class="settings-header">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your account preferences and security.</p>
+    </div>
+  </div>
+
+  <div class="settings-container">
+
+    <!-- Settings Navigation -->
+    <aside class="settings-sidebar">
+
+      <h3>Preferences</h3>
+
+      <button
+        [class.active]="activeSection === 'account'"
+        (click)="selectSection('account')">
+        <span>👤</span>
+        Account Settings
+      </button>
+
+      <button
+        [class.active]="activeSection === 'privacy'"
+        (click)="selectSection('privacy')">
+        <span>🔒</span>
+        Privacy
+      </button>
+
+      <button
+        [class.active]="activeSection === 'notifications'"
+        (click)="selectSection('notifications')">
+        <span>🔔</span>
+        Notifications
+      </button>
+
+      <button
+        [class.active]="activeSection === 'security'"
+        (click)="selectSection('security')">
+        <span>🛡️</span>
+        Security
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <button
+        class="danger-link"
+        [class.active]="activeSection === 'danger'"
+        (click)="selectSection('danger')">
+        <span>⚠️</span>
+        Danger Zone
+      </button>
+
+    </aside>
+
+    <!-- Settings Content -->
+    <main class="settings-content">
+
+      <!-- Account Settings -->
+      @if (activeSection === 'account') {
+
+        <section class="settings-section">
+
+          <div class="section-heading">
+            <h2>Account Settings</h2>
+            <p>Manage your basic account information.</p>
+          </div>
+
+          <div class="settings-form">
+
+            <div class="form-group">
+              <label>Username</label>
+              <input
+                type="text"
+                [(ngModel)]="account.username">
+            </div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                [(ngModel)]="account.email">
+            </div>
+
+            <button class="primary-button" type="button">
+              Save Changes
+            </button>
+
+          </div>
+
+        </section>
+
+      }
+
+      <!-- Privacy Settings -->
+      @if (activeSection === 'privacy') {
+
+        <section class="settings-section">
+
+          <div class="section-heading">
+            <h2>Privacy Settings</h2>
+            <p>Control how other members interact with your profile.</p>
+          </div>
+
+          <div class="settings-form">
+
+            <div class="form-group">
+              <label>Profile Visibility</label>
+
+              <select [(ngModel)]="privacy.profileVisibility">
+                <option value="everyone">Everyone</option>
+                <option value="members">Registered Members Only</option>
+                <option value="private">Private</option>
+              </select>
+            </div>
+
+            <div class="toggle-setting">
+              <div>
+                <h4>Allow Messages</h4>
+                <p>Allow other members to send you messages.</p>
+              </div>
+
+              <input
+                type="checkbox"
+                [(ngModel)]="privacy.allowMessages">
+            </div>
+
+            <div class="toggle-setting">
+              <div>
+                <h4>Show Email Address</h4>
+                <p>Allow other members to see your email address.</p>
+              </div>
+
+              <input
+                type="checkbox"
+                [(ngModel)]="privacy.showEmail">
+            </div>
+
+            <button class="primary-button" type="button">
+              Save Preferences
+            </button>
+
+          </div>
+
+        </section>
+
+      }
+
+      <!-- Notification Settings -->
+      @if (activeSection === 'notifications') {
+
+        <section class="settings-section">
+
+          <div class="section-heading">
+            <h2>Notification Preferences</h2>
+            <p>Choose which notifications you would like to receive.</p>
+          </div>
+
+          <div class="settings-form">
+
+            <div class="toggle-setting">
+              <div>
+                <h4>Messages</h4>
+                <p>Receive notifications when someone messages you.</p>
+              </div>
+
+              <input
+                type="checkbox"
+                [(ngModel)]="notifications.messages">
+            </div>
+
+            <div class="toggle-setting">
+              <div>
+                <h4>Connection Requests</h4>
+                <p>Get notified when someone requests a connection.</p>
+              </div>
+
+              <input
+                type="checkbox"
+                [(ngModel)]="notifications.connectionRequests">
+            </div>
+
+            <div class="toggle-setting">
+              <div>
+                <h4>Session Reminders</h4>
+                <p>Receive reminders about upcoming sessions.</p>
+              </div>
+
+              <input
+                type="checkbox"
+                [(ngModel)]="notifications.sessionReminders">
+            </div>
+
+            <div class="toggle-setting">
+              <div>
+                <h4>Platform Updates</h4>
+                <p>Stay informed about new features and announcements.</p>
+              </div>
+
+              <input
+                type="checkbox"
+                [(ngModel)]="notifications.platformUpdates">
+            </div>
+
+            <button class="primary-button" type="button">
+              Save Preferences
+            </button>
+
+          </div>
+
+        </section>
+
+      }
+
+      <!-- Security Settings -->
+      @if (activeSection === 'security') {
+
+        <section class="settings-section">
+
+          <div class="section-heading">
+            <h2>Security</h2>
+            <p>Manage your password and account security.</p>
+          </div>
+
+          <div class="settings-form">
+
+            <div class="form-group">
+              <label>Current Password</label>
+              <input
+                type="password"
+                [(ngModel)]="security.currentPassword">
+            </div>
+
+            <div class="form-group">
+              <label>New Password</label>
+              <input
+                type="password"
+                [(ngModel)]="security.newPassword">
+            </div>
+
+            <div class="form-group">
+              <label>Confirm New Password</label>
+              <input
+                type="password"
+                [(ngModel)]="security.confirmPassword">
+            </div>
+
+            <button class="primary-button" type="button">
+              Update Password
+            </button>
+
+          </div>
+
+        </section>
+
+      }
+
+      <!-- Danger Zone -->
+      @if (activeSection === 'danger') {
+
+        <section class="settings-section">
+
+          <div class="section-heading">
+            <h2>Danger Zone</h2>
+            <p>Manage actions that may permanently affect your account.</p>
+          </div>
+
+          <div class="danger-card">
+
+            <h3>Deactivate Account</h3>
+            <p>
+              Temporarily disable your account. Your profile will no
+              longer be visible to other members.
+            </p>
+
+            <button class="danger-button" type="button">
+              Deactivate Account
+            </button>
+
+          </div>
+
+          <div class="danger-card">
+
+            <h3>Delete Account</h3>
+            <p>
+              Permanently delete your account and associated information.
+              This action cannot be undone.
+            </p>
+
+            <button class="danger-button" type="button">
+              Delete Account
+            </button>
+
+          </div>
+
+        </section>
+
+      }
+
+    </main>
+
+  </div>
+
+</div>

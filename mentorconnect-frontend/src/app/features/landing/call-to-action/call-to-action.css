@@ -1,0 +1,136 @@
+.cta-section {
+  padding: 90px 8%;
+  background-color: #183F35;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative gold accents */
+.cta-section::before,
+.cta-section::after {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 1px solid rgba(197, 164, 93, 0.2);
+  border-radius: 50%;
+}
+
+.cta-section::before {
+  top: -110px;
+  left: -80px;
+}
+
+.cta-section::after {
+  bottom: -130px;
+  right: -70px;
+}
+
+.cta-content {
+  max-width: 750px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-tagline {
+  color: #C5A45D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.cta-content h2 {
+  color: #FFFFFF;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.3;
+  margin: 20px 0;
+}
+
+.cta-content h2 span {
+  display: block;
+  color: #C5A45D;
+}
+
+.cta-content p {
+  color: #E0E7E2;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.cta-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.cta-primary-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background-color: #C5A45D;
+  color: #183F35;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+}
+
+.cta-primary-button span {
+  margin-left: 8px;
+}
+
+.cta-primary-button:hover {
+  background-color: #D6B976;
+}
+
+.cta-secondary-button {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.cta-secondary-button:hover {
+  color: #C5A45D;
+}
+
+.cta-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 45px;
+  color: #D6DCD7;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cta-line {
+  width: 35px;
+  height: 1px;
+  background-color: #C5A45D;
+}
+
+@media (max-width: 600px) {
+  .cta-section {
+    padding: 70px 6%;
+  }
+
+  .cta-actions {
+    flex-direction: column;
+  }
+
+  .cta-note {
+    gap: 10px;
+    font-size: 10px;
+  }
+}

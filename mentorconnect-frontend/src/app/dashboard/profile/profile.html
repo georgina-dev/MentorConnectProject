@@ -1,0 +1,414 @@
+
+<div class="profile-page">
+
+  <!-- Page Heading -->
+  <div class="page-header">
+    <div>
+      <span class="section-label">YOUR SPACE</span>
+      <h1>My Profile</h1>
+      <p>Manage your personal information and professional identity.</p>
+    </div>
+
+    <button class="edit-profile-button" type="button" (click)="openEditProfile()">
+      Edit Profile
+    </button>
+  </div>
+
+  <!-- Profile Header -->
+  <section class="profile-header-card">
+
+    <div class="profile-cover"></div>
+
+    <div class="profile-header-content">
+
+      <div class="profile-avatar">
+        {{ name.charAt(0) }}{{ name.split(' ')[1]?.charAt(0) }}
+      </div>
+
+      <div class="profile-identity">
+
+        <div class="identity-top">
+          <h2>{{ name }}</h2>
+          <span class="role-badge" [class]="role">
+            {{ roleLabel }}
+          </span>
+        </div>
+
+        <p class="profile-headline">
+
+          @if (role === 'student') {
+            {{ student.headline }}
+          }
+
+          @if (role === 'mentor') {
+            {{ mentor.headline }}
+          }
+
+          @if (role === 'expert') {
+            {{ expert.headline }}
+          }
+
+        </p>
+
+        <div class="profile-meta">
+          <span>{{ location }}</span>
+
+          @if (role === 'student') {
+            <span>{{ student.institution }}</span>
+          }
+
+          @if (role === 'mentor') {
+            <span>{{ mentor.organisation }}</span>
+          }
+
+          @if (role === 'expert') {
+            <span>{{ expert.expertiseArea }}</span>
+          }
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Profile Content -->
+  <div class="profile-content">
+
+    <!-- Main Column -->
+    <div class="profile-main">
+
+      <!-- About -->
+      <section class="profile-section">
+
+        <div class="section-heading">
+          <h2>About</h2>
+          <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+        </div>
+
+        <p class="about-text">
+          {{ about }}
+        </p>
+
+      </section>
+
+      <!-- Student Information -->
+      @if (role === 'student') {
+
+        <section class="profile-section">
+
+          <div class="section-heading">
+            <h2>Academic Background</h2>
+            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+          </div>
+
+          <div class="background-item">
+            <div class="background-icon">ED</div>
+
+            <div>
+              <h3>{{ student.programme }}</h3>
+              <p>{{ student.institution }}</p>
+              <span>{{ student.studyLevel }}</span>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="profile-section">
+
+          <div class="section-heading">
+            <h2>Interests</h2>
+            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+          </div>
+
+          <div class="profile-tags">
+            @for (item of student.interests; track item) {
+              <span>{{ item }}</span>
+            }
+          </div>
+
+        </section>
+
+      }
+
+      <!-- Mentor Information -->
+      @if (role === 'mentor') {
+
+        <section class="profile-section">
+
+          <div class="section-heading">
+            <h2>Professional Background</h2>
+            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+          </div>
+
+          <div class="background-item">
+            <div class="background-icon">EX</div>
+
+            <div>
+              <h3>{{ mentor.profession }}</h3>
+              <p>{{ mentor.organisation }}</p>
+              <span>{{ mentor.experience }} of experience</span>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="profile-section">
+
+          <div class="section-heading">
+            <h2>Mentorship Areas</h2>
+            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+          </div>
+
+          <div class="profile-tags">
+            @for (item of mentor.expertise; track item) {
+              <span>{{ item }}</span>
+            }
+          </div>
+
+        </section>
+
+      }
+
+      <!-- Expert Information -->
+      @if (role === 'expert') {
+
+        <section class="profile-section">
+
+          <div class="section-heading">
+            <h2>Professional Expertise</h2>
+            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+          </div>
+
+          <div class="background-item">
+            <div class="background-icon">EX</div>
+
+            <div>
+              <h3>{{ expert.expertiseArea }}</h3>
+              <p>{{ expert.specialisation }}</p>
+              <span>{{ expert.experience }} of experience</span>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="profile-section">
+
+          <div class="section-heading">
+            <h2>Areas of Expertise</h2>
+            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
+          </div>
+
+          <div class="profile-tags">
+            @for (item of expert.expertise; track item) {
+              <span>{{ item }}</span>
+            }
+          </div>
+
+        </section>
+
+      }
+
+    </div>
+
+    <!-- Side Column -->
+    <aside class="profile-sidebar">
+
+      <section class="sidebar-card">
+
+        <h3>Profile Completion</h3>
+
+        <div class="completion-value">
+          <strong>75%</strong>
+          <span>Almost there!</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+
+        <p>Complete your profile to help others learn more about you.</p>
+
+      </section>
+
+      <section class="sidebar-card">
+
+        <h3>Profile Information</h3>
+
+        <div class="info-item">
+          <span>Role</span>
+          <strong>{{ roleLabel }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Location</span>
+          <strong>{{ location }}</strong>
+        </div>
+
+        <div class="info-item">
+          <span>Member Since</span>
+          <strong>November 2026</strong>
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</div>
+
+@if (isEditModalOpen) {
+  <div class="modal-overlay" (click)="closeEditProfile()">
+
+    <div class="edit-modal" (click)="$event.stopPropagation()">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div>
+          <h2>Edit Profile</h2>
+          <p>Update your personal and professional information.</p>
+        </div>
+
+        <button
+          class="modal-close"
+          type="button"
+          (click)="closeEditProfile()">
+          &times;
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <div class="modal-body">
+
+        <h3>General Information</h3>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" [(ngModel)]="editForm.name">
+        </div>
+
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" [(ngModel)]="editForm.location">
+        </div>
+
+        <div class="form-group">
+          <label>About Me</label>
+          <textarea
+            rows="4"
+            [(ngModel)]="editForm.about">
+          </textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Professional / Academic Headline</label>
+          <input type="text" [(ngModel)]="editForm.headline">
+        </div>
+
+        <!-- Student Fields -->
+        @if (role === 'student') {
+          <div class="role-fields">
+            <h3>Academic Background</h3>
+
+            <div class="form-group">
+              <label>Institution</label>
+              <input type="text" [(ngModel)]="editForm.institution">
+            </div>
+
+            <div class="form-group">
+              <label>Programme</label>
+              <input type="text" [(ngModel)]="editForm.programme">
+            </div>
+
+            <div class="form-group">
+              <label>Study Level</label>
+              <input type="text" [(ngModel)]="editForm.studyLevel">
+            </div>
+
+            <div class="form-group">
+              <label>Interests</label>
+              <input type="text" [(ngModel)]="editForm.studentInterests">
+              <small>Separate each interest with a comma.</small>
+            </div>
+          </div>
+        }
+
+        <!-- Mentor Fields -->
+        @if (role === 'mentor') {
+          <div class="role-fields">
+            <h3>Professional Background</h3>
+
+            <div class="form-group">
+              <label>Profession</label>
+              <input type="text" [(ngModel)]="editForm.profession">
+            </div>
+
+            <div class="form-group">
+              <label>Organisation</label>
+              <input type="text" [(ngModel)]="editForm.organisation">
+            </div>
+
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <input type="text" [(ngModel)]="editForm.mentorExperience">
+            </div>
+
+            <div class="form-group">
+              <label>Areas of Expertise</label>
+              <input type="text" [(ngModel)]="editForm.mentorExpertise">
+              <small>Separate each area with a comma.</small>
+            </div>
+          </div>
+        }
+
+        <!-- Expert Fields -->
+        @if (role === 'expert') {
+          <div class="role-fields">
+            <h3>Professional Expertise</h3>
+
+            <div class="form-group">
+              <label>Expertise Area</label>
+              <input type="text" [(ngModel)]="editForm.expertiseArea">
+            </div>
+
+            <div class="form-group">
+              <label>Specialisation</label>
+              <input type="text" [(ngModel)]="editForm.specialisation">
+            </div>
+
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <input type="text" [(ngModel)]="editForm.expertExperience">
+            </div>
+
+            <div class="form-group">
+              <label>Areas of Expertise</label>
+              <input type="text" [(ngModel)]="editForm.expertExpertise">
+              <small>Separate each area with a comma.</small>
+            </div>
+          </div>
+        }
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button
+          class="cancel-button"
+          type="button"
+          (click)="closeEditProfile()">
+          Cancel
+        </button>
+
+        <button
+          class="save-button"
+          type="button"
+          (click)="saveProfile()">
+          Save Changes
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

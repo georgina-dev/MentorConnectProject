@@ -1,0 +1,201 @@
+<section class="welcome-section">
+  <div class="welcome-text">
+    <span class="welcome-label">STUDENT DASHBOARD</span>
+
+    <h1>Welcome back, {{ studentName() }}!</h1>
+
+    <p>
+      Ready to continue your learning journey?
+      Here's what's happening in your MentorConnect community.
+    </p>
+  </div>
+</section>
+
+<!-- summary section -->
+<!-- Dashboard Summary Cards -->
+<section class="summary-cards">
+
+  <div class="summary-card">
+    <div class="summary-icon">♧</div>
+    <div class="summary-details">
+      <span>My Connections</span>
+      <h2>12</h2>
+      <p>People in your network</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon">▤</div>
+    <div class="summary-details">
+      <span>Learning Activities</span>
+      <h2>8</h2>
+      <p>Activities in progress</p>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-icon">◷</div>
+    <div class="summary-details">
+      <span>Upcoming Sessions</span>
+      <h2>3</h2>
+      <p>Scheduled sessions</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- recommended mentors -->
+<!-- Recommended Mentors -->
+<section class="recommended-section">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">BUILD YOUR NETWORK</span>
+      <h2>Recommended Mentors</h2>
+      <p>Connect with experienced professionals who can guide your journey.</p>
+    </div>
+
+    <a routerLink="/dashboard/student/discover" class="view-all">
+      View all
+    </a>
+  </div>
+
+  <div class="mentor-cards">
+
+    <div class="mentor-card">
+      <div class="mentor-avatar">D</div>
+      <h3>Daniel Mwangi</h3>
+      <span class="mentor-role">Software Engineer</span>
+      <p>Web Development · Technology</p>
+      <button>View Profile</button>
+    </div>
+
+    <div class="mentor-card">
+      <div class="mentor-avatar">G</div>
+      <h3>Grace Wanjiku</h3>
+      <span class="mentor-role">Business Consultant</span>
+      <p>Entrepreneurship · Business</p>
+      <button>View Profile</button>
+    </div>
+
+    <div class="mentor-card">
+      <div class="mentor-avatar">A</div>
+      <h3>Amina Hassan</h3>
+      <span class="mentor-role">Data Scientist</span>
+      <p>Artificial Intelligence · Data</p>
+      <button>View Profile</button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Recent Activity -->
+<section class="activity-section">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">STAY UP TO DATE</span>
+      <h2>Recent Activity</h2>
+      <p>Your latest interactions and updates.</p>
+    </div>
+  </div>
+
+  <div class="activity-list">
+
+    <div class="activity-item">
+      <div class="activity-icon">♧</div>
+      <div class="activity-details">
+        <h3>New connection</h3>
+        <p>You connected with Daniel Mwangi.</p>
+        <span>2 hours ago</span>
+      </div>
+    </div>
+
+    <div class="activity-item">
+      <div class="activity-icon">✉</div>
+      <div class="activity-details">
+        <h3>New message</h3>
+        <p>Grace Wanjiku sent you a message.</p>
+        <span>Yesterday</span>
+      </div>
+    </div>
+
+    <div class="activity-item">
+      <div class="activity-icon">▤</div>
+      <div class="activity-details">
+        <h3>Learning update</h3>
+        <p>You started a new learning activity.</p>
+        <span>2 days ago</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Upcoming Sessions -->
+<section class="sessions-section">
+
+  <div class="section-heading">
+    <div>
+      <span class="section-label">PLAN AHEAD</span>
+      <h2>Upcoming Sessions</h2>
+      <p>Stay prepared for your upcoming mentorship meetings.</p>
+    </div>
+
+    <a routerLink="/dashboard/student/learning" class="view-all">
+      View all
+    </a>
+  </div>
+
+  <div class="session-list">
+
+    <div class="session-card">
+      <div class="session-date">
+        <span>DEC</span>
+        <strong>02</strong>
+      </div>
+
+      <div class="session-details">
+        <h3>Career Guidance Session</h3>
+        <p>With Daniel Mwangi</p>
+        <span>10:00 AM · Online</span>
+      </div>
+
+      <span class="session-status">Upcoming</span>
+    </div>
+
+    <div class="session-card">
+      <div class="session-date">
+        <span>DEC</span>
+        <strong>05</strong>
+      </div>
+
+      <div class="session-details">
+        <h3>Entrepreneurship Discussion</h3>
+        <p>With Grace Wanjiku</p>
+        <span>2:00 PM · Online</span>
+      </div>
+
+      <span class="session-status">Upcoming</span>
+    </div>
+
+    <div class="session-card">
+      <div class="session-date">
+        <span>DEC</span>
+        <strong>09</strong>
+      </div>
+
+      <div class="session-details">
+        <h3>Introduction to Data Science</h3>
+        <p>With Amina Hassan</p>
+        <span>11:00 AM · Online</span>
+      </div>
+
+      <span class="session-status">Upcoming</span>
+    </div>
+
+  </div>
+
+</section>

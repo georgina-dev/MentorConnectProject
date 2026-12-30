@@ -57,6 +57,23 @@
   margin-bottom: 28px;
 }
 
+/* for login */
+.error-message {
+  color: #B42318;
+  background: #FEECEC;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  color: #183F35;
+  background: #E6F2EA;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
 .error-message{
   color: #B42318;
   display: block;

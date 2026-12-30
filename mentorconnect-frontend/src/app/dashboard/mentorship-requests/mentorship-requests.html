@@ -1,0 +1,123 @@
+<div class="requests-page">
+
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">MENTORSHIP MANAGEMENT</span>
+      <h1>Mentorship Requests</h1>
+      <p>Review and manage students seeking your mentorship.</p>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon pending-icon">⌛</div>
+      <div>
+        <p>Pending Requests</p>
+        <h2>{{ pendingCount }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon accepted-icon">✓</div>
+      <div>
+        <p>Accepted Requests</p>
+        <h2>{{ acceptedCount }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon declined-icon">×</div>
+      <div>
+        <p>Declined Requests</p>
+        <h2>{{ declinedCount }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="filter-section">
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search by student, programme or institution..."
+        [(ngModel)]="searchTerm">
+    </div>
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="All">All Requests</option>
+      <option value="Pending">Pending</option>
+      <option value="Accepted">Accepted</option>
+      <option value="Declined">Declined</option>
+    </select>
+
+  </div>
+
+  <!-- Request Cards -->
+  <div class="requests-list">
+
+    <div class="request-card" *ngFor="let request of filteredRequests">
+
+      <div class="request-top">
+
+        <div class="student-info">
+          <div class="avatar">{{ request.initials }}</div>
+
+          <div>
+            <h3>{{ request.name }}</h3>
+            <p>{{ request.programme }}</p>
+            <span>{{ request.institution }}</span>
+          </div>
+        </div>
+
+        <span class="status-badge"
+          [ngClass]="request.status.toLowerCase()">
+          {{ request.status }}
+        </span>
+
+      </div>
+
+      <div class="request-details">
+        <div>
+          <span class="detail-label">AREA OF INTEREST</span>
+          <p>{{ request.interest }}</p>
+        </div>
+
+        <div>
+          <span class="detail-label">REQUEST DATE</span>
+          <p>{{ request.requestDate }}</p>
+        </div>
+      </div>
+
+      <div class="request-message">
+        <span class="detail-label">WHY I'M SEEKING MENTORSHIP</span>
+        <p>{{ request.message }}</p>
+      </div>
+
+      <div class="request-actions" *ngIf="request.status === 'Pending'">
+        <button class="decline-btn"
+          (click)="declineRequest(request)">
+          Decline
+        </button>
+
+        <button class="accept-btn"
+          (click)="acceptRequest(request)">
+          Accept Request
+        </button>
+      </div>
+
+    </div>
+
+    <div class="empty-state" *ngIf="filteredRequests.length === 0">
+      <div class="empty-icon">✉</div>
+      <h3>No requests found</h3>
+      <p>There are no mentorship requests matching your search.</p>
+    </div>
+
+  </div>
+
+</div>

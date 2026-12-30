@@ -1,48 +1,280 @@
-<div class="register-page">
 
-   <div class="register-card">
-      <div class="register-header">
-         <h1>MentorConnect</h1>
-         <p>Learn.Connect.Grow</p>
+<div class="register-container">
+
+  <div class="register-card">
+
+    <!-- Registration Heading -->
+    <div class="register-header">
+      <h1>Create Your Account</h1>
+      <p>Join MentorConnect and start building meaningful connections.</p>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div class="progress-section">
+
+      <div class="progress-labels">
+        <span [class.active-step]="currentStep === 1">
+          1. Account Details
+        </span>
+
+        <span [class.active-step]="currentStep === 2">
+          2. About You
+        </span>
       </div>
 
-      <div class="register-content">
-         <h2>Join Us Today!</h2>
-         <p class="subtitle">Sign up to be part of our robust community.</p>
+      <div class="progress-bar">
+        <div
+          class="progress-fill"
+          [class.step-two]="currentStep === 2">
+        </div>
+      </div>
 
-         <form>
-            <div class="form-group">
-               <label>First Name</label>
-               <input type="text" name="first_name" placeholder="Enter your first name"/>
-            </div>
+    </div>
 
-            <div class="form-group">
-               <label>Last Name</label>
-               <input type="text" name="last_name" placeholder="Enter your last name"/>
-            </div>
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
 
-            <div class="form-group">
-               <label>Email</label>
-               <input type="text" name="email" placeholder="Enter your email address"/>
-            </div>
+      <!-- STEP 1: ACCOUNT DETAILS -->
+      @if (currentStep === 1) {
 
-            <div class="form-group">
-               <label>Password</label>
-               <input type="password" name="password" placeholder="Enter your password"/>
-            </div>
+        <!-- Role Selection -->
+        <h2>Select Your Role</h2>
 
-            <button type="button">
-               Sign Up
+        <div class="role-tabs">
+
+          <button
+            type="button"
+            [class.active]="selectedRole === 'STUDENT'"
+            (click)="selectRole('STUDENT')">
+            Student
+          </button>
+
+          <button
+            type="button"
+            [class.active]="selectedRole === 'MENTOR'"
+            (click)="selectRole('MENTOR')">
+            Mentor
+          </button>
+
+          <button
+            type="button"
+            [class.active]="selectedRole === 'EXPERT'"
+            (click)="selectRole('EXPERT')">
+            Expert
+          </button>
+
+        </div>
+
+        <!-- Personal Information -->
+        <h2>Personal Information</h2>
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            formControlName="fullName"
+            placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="Choose a username">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email address">
+        </div>
+
+        <!-- Account Security -->
+        <h2>Account Security</h2>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          
+          <div class="password-input-container">
+            <input
+              id="password"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Create a password">
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePasswordVisibility()">
+                <img
+                [src]="passwordVisible ? '/icons/visibility_off.svg' : '/icons/visibility.svg' " 
+                [alt]="passwordVisible ? 'Hide password' : 'Show password' " />
             </button>
-            
-         </form>
+          </div>
+        </div>
 
-         <!-- he sign in link -->
-         <p>Already have an account?
-            <a href="/login">Sign In</a>
-         </p>
-      </div>
-      
-   </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+
+          <div class="password-input-container">
+            <input
+              id="confirmPassword"
+              [type]="confirmPasswordVisible ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              placeholder="Confirm your password">
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="toggleConfirmPasswordVisibility()">
+              <img
+                [src]="passwordVisible ? '/icons/visibility_off.svg' : '/icons/visibility.svg' " 
+                [alt]="passwordVisible ? 'Hide password' : 'Show password' " />
+            </button>
+          </div>
+        </div>
+
+        <!-- Continue Button -->
+        <button
+          type="button"
+          class="register-button"
+          (click)="goToNextStep()">
+          Continue
+        </button>
+
+      }
+
+      <!-- STEP 2: ADDITIONAL INFORMATION -->
+      @if (currentStep === 2) {
+
+        <h2>Additional Information</h2>
+
+        <!-- Student Fields -->
+        @if (selectedRole === 'STUDENT') {
+
+          <div class="form-group">
+            <label for="institution">Institution / University</label>
+            <input
+              id="institution"
+              type="text"
+              formControlName="institution"
+              placeholder="Enter your institution">
+          </div>
+
+          <div class="form-group">
+            <label for="programme">Programme / Course</label>
+            <input
+              id="programme"
+              type="text"
+              formControlName="programme"
+              placeholder="Enter your programme">
+          </div>
+
+          <div class="form-group">
+            <label for="studyLevel">Level of Study</label>
+            <select id="studyLevel" formControlName="studyLevel">
+              <option value="">Select your level</option>
+              <option value="CERTIFICATE">Certificate</option>
+              <option value="DIPLOMA">Diploma</option>
+              <option value="UNDERGRADUATE">Undergraduate</option>
+              <option value="POSTGRADUATE">Postgraduate</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+
+        }
+
+        <!-- Mentor Fields -->
+        @if (selectedRole === 'MENTOR') {
+
+          <div class="form-group">
+            <label for="profession">Profession / Field</label>
+            <input
+              id="profession"
+              type="text"
+              formControlName="profession"
+              placeholder="Enter your profession">
+          </div>
+
+          <div class="form-group">
+            <label for="organisation">Organisation</label>
+            <input
+              id="organisation"
+              type="text"
+              formControlName="organisation"
+              placeholder="Enter your organisation">
+          </div>
+
+          <div class="form-group">
+            <label for="yearsExperience">Years of Experience</label>
+            <input
+              id="yearsExperience"
+              type="number"
+              min="0"
+              formControlName="yearsExperience"
+              placeholder="e.g. 3">
+          </div>
+
+        }
+
+        <!-- Expert Fields -->
+        @if (selectedRole === 'EXPERT') {
+
+          <div class="form-group">
+            <label for="expertiseArea">Area of Expertise</label>
+            <input
+              id="expertiseArea"
+              type="text"
+              formControlName="expertiseArea"
+              placeholder="e.g. Artificial Intelligence">
+          </div>
+
+          <div class="form-group">
+            <label for="specialisation">Specialisation</label>
+            <input
+              id="specialisation"
+              type="text"
+              formControlName="specialisation"
+              placeholder="Describe your specialisation">
+          </div>
+
+        }
+
+        <!-- Navigation Buttons -->
+        <div class="step-navigation">
+
+          <button
+            type="button"
+            class="back-button"
+            (click)="goToPreviousStep()">
+            ← Back
+          </button>
+
+          <button
+            type="submit"
+            class="register-button"
+            [disabled]="isSubmitting">
+            <!-- Create Account -->
+            {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
+          </button>
+
+        </div>
+
+      }
+
+    </form>
+
+    <!-- Sign In Link -->
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login">Sign in</a>
+    </p>
+
+  </div>
 
 </div>

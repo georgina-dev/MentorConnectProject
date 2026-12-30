@@ -1,0 +1,303 @@
+
+.approvals-page {
+  width: 100%;
+  color: #183F35;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: #C5A45D;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.page-header p,
+.section-header p {
+  color: #647067;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Summary Cards */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: #FFFFFF;
+  border: 1px solid #E6E9E3;
+  border-radius: 12px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.pending-icon {
+  background: #FFF3D9;
+  color: #B17B20;
+}
+
+.approved-icon {
+  background: #E4F2E8;
+  color: #347A4A;
+}
+
+.rejected-icon {
+  background: #FBE8E6;
+  color: #B84A42;
+}
+
+.summary-card span {
+  display: block;
+  color: #647067;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 25px;
+  color: #183F35;
+}
+
+/* Applications Section */
+
+.applications-section {
+  background: #FFFFFF;
+  border: 1px solid #E6E9E3;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 19px;
+  margin: 0 0 7px;
+}
+
+.section-header select {
+  padding: 10px 14px;
+  border: 1px solid #D9DED7;
+  border-radius: 7px;
+  background: #FFFFFF;
+  color: #183F35;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.section-header select:focus {
+  border-color: #789B78;
+}
+
+/* Table */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 850px;
+}
+
+thead {
+  background: #F7F7F2;
+}
+
+th {
+  padding: 15px 12px;
+  color: #647067;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #EEF0EB;
+  color: #4F5D54;
+  font-size: 13px;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.applicant-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 175px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #E8EEE7;
+  color: #183F35;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.applicant-info strong {
+  display: block;
+  color: #183F35;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.applicant-info small {
+  display: block;
+  color: #879087;
+  font-size: 11px;
+}
+
+.role-label {
+  color: #183F35;
+  font-weight: 600;
+}
+
+/* Status Badges */
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-badge.pending {
+  background: #FFF3D9;
+  color: #9B6A16;
+}
+
+.status-badge.approved {
+  background: #E4F2E8;
+  color: #347A4A;
+}
+
+.status-badge.rejected {
+  background: #FBE8E6;
+  color: #B84A42;
+}
+
+/* Action Buttons */
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.action-buttons button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.approve-btn {
+  background: #E4F2E8;
+  color: #347A4A;
+}
+
+.approve-btn:hover {
+  background: #347A4A;
+  color: #FFFFFF;
+}
+
+.reject-btn {
+  background: #FBE8E6;
+  color: #B84A42;
+}
+
+.reject-btn:hover {
+  background: #B84A42;
+  color: #FFFFFF;
+}
+
+.action-completed {
+  color: #879087;
+  font-size: 12px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px;
+  color: #879087;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .applications-section {
+    padding: 16px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+}

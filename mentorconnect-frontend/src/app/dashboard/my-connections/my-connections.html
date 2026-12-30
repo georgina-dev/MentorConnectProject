@@ -1,0 +1,133 @@
+
+<main class="connections-page">
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div>
+      <span class="section-label">MY NETWORK</span>
+      <h1>My Connections</h1>
+      <p>Manage your professional relationships and meaningful connections.</p>
+    </div>
+
+    <button class="explore-button" (click)="discoverPeople()">
+      <span>+</span> Discover People
+    </button>
+  </section>
+
+  <!-- Summary Cards -->
+  <section class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon green">♧</div>
+      <div>
+        <p>Total Connections</p>
+        <h2>{{ totalConnections }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon gold">✦</div>
+      <div>
+        <p>Mentors</p>
+        <h2>{{ mentorCount }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon cream">◎</div>
+      <div>
+        <p>Experts</p>
+        <h2>{{ expertCount }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Search and Filters -->
+  <section class="connections-toolbar">
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Search by name or profession..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <select [(ngModel)]="selectedRole">
+      <option value="All">All Connections</option>
+      <option value="Mentor">Mentors</option>
+      <option value="Expert">Experts</option>
+      <option value="Student">Students</option>
+    </select>
+  </section>
+
+  <!-- Connections -->
+  <section class="connections-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Your Network</h2>
+        <p>People you're connected with on MentorConnect.</p>
+      </div>
+
+      <span class="connection-count">
+        {{ filteredConnections.length }} connections
+      </span>
+    </div>
+
+    <div class="connections-grid">
+
+      @for (connection of filteredConnections; track connection.id) {
+        <article class="connection-card">
+
+          <div class="card-top">
+            <div class="avatar">
+              {{ connection.initials }}
+            </div>
+
+            <span class="role-badge"
+              [class.mentor-badge]="connection.role === 'Mentor'"
+              [class.expert-badge]="connection.role === 'Expert'"
+              [class.student-badge]="connection.role === 'Student'">
+              {{ connection.role }}
+            </span>
+          </div>
+
+          <div class="connection-info">
+            <h3>{{ connection.name }}</h3>
+            <p class="profession">{{ connection.profession }}</p>
+            <p class="institution">{{ connection.organisation }}</p>
+          </div>
+
+          <div class="connection-date">
+            Connected since {{ connection.connectedSince }}
+          </div>
+
+          <div class="card-actions">
+            <button class="message-button"
+              (click)="messageConnection(connection)">
+              Message
+            </button>
+
+            <button class="view-button"
+              (click)="viewProfile(connection)">
+              View Profile
+            </button>
+          </div>
+
+        </article>
+      }
+
+      @if (filteredConnections.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon">♧</div>
+          <h3>No connections found</h3>
+          <p>Try changing your search or filter criteria.</p>
+        </div>
+      }
+
+    </div>
+  </section>
+
+</main>
