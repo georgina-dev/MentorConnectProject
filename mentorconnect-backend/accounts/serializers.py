@@ -8,7 +8,11 @@ from .models import (
     CommonProfile,
     StudentProfile,
     MentorProfile,
-    ExpertProfile
+    ExpertProfile,
+    Skill,
+    Interest,
+    UserSkill,
+    UserInterest
 )
 
 
@@ -33,6 +37,30 @@ class RegisterSerializer(serializers.ModelSerializer):
     expertise_area = serializers.CharField(required=False, allow_blank=True)
     specialisation = serializers.CharField(required=False, allow_blank=True)
 
+    # Skills and interests fields
+    current_skills = serializers.ListField(
+        child=serializers.CharField(),
+        required=False,
+        default=list
+    )
+
+    skills_to_develop = serializers.ListField(
+        child=serializers.CharField(),
+        required=False,
+        default=list
+    )
+
+    interests = serializers.ListField(
+        child=serializers.CharField(),
+        required=False,
+        default=list
+    )
+
+    skills_offered = serializers.ListField(
+        child=serializers.CharField(),
+        required=False,
+        default=list
+    )
     class Meta:
         model = User
 
@@ -55,6 +83,11 @@ class RegisterSerializer(serializers.ModelSerializer):
 
             'expertise_area',
             'specialisation',
+
+            'current_skills',
+            'skills_to_develop',
+            'interests',
+            'skills_offered'
         ]
 
         extra_kwargs = {
@@ -120,6 +153,12 @@ class RegisterSerializer(serializers.ModelSerializer):
         expertise_area = validated_data.pop('expertise_area', '')
         specialisation = validated_data.pop('specialisation', '')
 
+        # Extract skills and interests information
+        current_skills = validated_data.pop('current_skills', [])
+        skills_to_develop = validated_data.pop('skills_to_develop', [])
+        interests = validated_data.pop('interests', [])
+        skills_offered = validated_data.pop('skills_offered', [])
+
         # Create the main user account
         user = User.objects.create_user(**validated_data)
 
@@ -153,7 +192,58 @@ class RegisterSerializer(serializers.ModelSerializer):
                 specialisation=specialisation,
                 years_experience=years_experience
             )
+        # Save current skills
+        for skill_name in current_skills:
+            skill_name = skill_name.strip()
 
+            if skill_name:
+                skill, _ = Skill.objects.get_or_create(name=skill_name)
+
+                UserSkill.objects.get_or_create(
+                    user=user,
+                    skill=skill,
+                    skill_type=UserSkill.SkillType.CURRENT
+                )
+
+
+        # Save skills to develop
+        for skill_name in skills_to_develop:
+            skill_name = skill_name.strip()
+
+            if skill_name:
+                skill, _ = Skill.objects.get_or_create(name=skill_name)
+
+                UserSkill.objects.get_or_create(
+                    user=user,
+                    skill=skill,
+                    skill_type=UserSkill.SkillType.TO_DEVELOP
+                )
+
+
+        # Save skills offered
+        for skill_name in skills_offered:
+            skill_name = skill_name.strip()
+
+            if skill_name:
+                skill, _ = Skill.objects.get_or_create(name=skill_name)
+
+                UserSkill.objects.get_or_create(
+                    user=user,
+                    skill=skill,
+                    skill_type=UserSkill.SkillType.OFFERED
+                )
+
+        # Save interests
+        for interest_name in interests:
+            interest_name = interest_name.strip()
+
+            if interest_name:
+                interest, _ = Interest.objects.get_or_create(name=interest_name)
+
+                UserInterest.objects.get_or_create(
+                    user=user,
+                    interest=interest
+                )
         return user
 
 

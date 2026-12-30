@@ -22,6 +22,85 @@ class User(AbstractUser):
 
     def __str__(self):
         return f"{self.username} - {self.get_role_display()}"
+class Skill(models.Model):
+
+    name = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    def __str__(self):
+        return self.name
+
+class Interest(models.Model):
+
+    name = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    def __str__(self):
+        return self.name
+
+class UserSkill(models.Model):
+
+    class SkillType(models.TextChoices):
+        CURRENT = 'CURRENT', 'Current Skill'
+        TO_DEVELOP = 'TO_DEVELOP', 'Skill to Develop'
+        OFFERED = 'OFFERED', 'Skill Offered'
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='user_skills'
+    )
+
+    skill = models.ForeignKey(
+        Skill,
+        on_delete=models.CASCADE,
+        related_name='user_skills'
+    )
+
+    skill_type = models.CharField(
+        max_length=20,
+        choices=SkillType.choices
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'skill', 'skill_type'],
+                name='unique_user_skill_type'
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.skill.name} ({self.get_skill_type_display()})"
+
+class UserInterest(models.Model):
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='user_interests'
+    )
+
+    interest = models.ForeignKey(
+        Interest,
+        on_delete=models.CASCADE,
+        related_name='user_interests'
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'interest'],
+                name='unique_user_interest'
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.interest.name}"
 
 class CommonProfile(models.Model):
 

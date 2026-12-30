@@ -20,12 +20,17 @@
         <span [class.active-step]="currentStep === 2">
           2. About You
         </span>
+
+        <span [class.active-step]="currentStep === 3">
+          3. Skills & Goals
+        </span>
       </div>
 
       <div class="progress-bar">
         <div
           class="progress-fill"
-          [class.step-two]="currentStep === 2">
+          [class.step-two]="currentStep === 2"
+          [class.step-three]="currentStep === 3">
         </div>
       </div>
 
@@ -88,10 +93,12 @@
         <div class="form-group">
           <label for="email">Email Address</label>
           <input
+            #customOfferedSkillInput
             id="email"
             type="email"
             formControlName="email"
-            placeholder="Enter your email address">
+            placeholder="Enter your email address"
+            (keydown.enter)="$event.preventDefault(); addCustomOfferedSkill(customOfferedSkillInput.value); customOfferedSkillInput.value=''">
         </div>
 
         <!-- Account Security -->
@@ -99,7 +106,7 @@
 
         <div class="form-group">
           <label for="password">Password</label>
-          
+
           <div class="password-input-container">
             <input
               id="password"
@@ -111,9 +118,9 @@
               type="button"
               class="password-toggle"
               (click)="togglePasswordVisibility()">
-                <img
-                [src]="passwordVisible ? '/icons/visibility_off.svg' : '/icons/visibility.svg' " 
-                [alt]="passwordVisible ? 'Hide password' : 'Show password' " />
+              <img
+                [src]="passwordVisible ? '/icons/visibility_off.svg' : '/icons/visibility.svg'"
+                [alt]="passwordVisible ? 'Hide password' : 'Show password'">
             </button>
           </div>
         </div>
@@ -133,8 +140,8 @@
               class="password-toggle"
               (click)="toggleConfirmPasswordVisibility()">
               <img
-                [src]="passwordVisible ? '/icons/visibility_off.svg' : '/icons/visibility.svg' " 
-                [alt]="passwordVisible ? 'Hide password' : 'Show password' " />
+                [src]="confirmPasswordVisible ? '/icons/visibility_off.svg' : '/icons/visibility.svg'"
+                [alt]="confirmPasswordVisible ? 'Hide password' : 'Show password'">
             </button>
           </div>
         </div>
@@ -149,10 +156,10 @@
 
       }
 
-      <!-- STEP 2: ADDITIONAL INFORMATION -->
+      <!-- STEP 2: ABOUT YOU -->
       @if (currentStep === 2) {
 
-        <h2>Additional Information</h2>
+        <h2>About You</h2>
 
         <!-- Student Fields -->
         @if (selectedRole === 'STUDENT') {
@@ -256,10 +263,246 @@
           </button>
 
           <button
+            type="button"
+            class="register-button"
+            (click)="goToNextStep()">
+            Continue
+          </button>
+
+        </div>
+
+      }
+
+      <!-- STEP 3: SKILLS & GOALS -->
+      @if (currentStep === 3) {
+
+        <h2>Skills, Interests & Learning Goals</h2>
+
+
+        <!-- SKILLS & GOALS INTRODUCTION -->
+        <p class="step-description">
+          Tell us more about your abilities, interests and what
+          you hope to achieve. This helps us recommend meaningful
+          connections.
+        </p>
+
+        <!-- SECTION 1: CURRENT SKILLS -->
+        <div class="skills-section">
+
+          <h3>1. Current Skills</h3>
+
+          <p class="section-description">
+            What skills do you currently possess?
+          </p>
+
+          <div class="skill-options">
+            @for (skill of selectedCurrentSkills; track skill) {
+              <button
+                type="button"
+                class="skill-option selected"
+                (click)="toggleCurrentSkill(skill)"
+              >
+                {{ skill }}
+                <span class="remove-skill">&times;</span>
+              </button>
+            }
+
+            @for (skill of currentSkillOptions; track skill) {
+              @if (!selectedCurrentSkills.includes(skill)) {
+                <button
+                  type="button"
+                  class="skill-option"
+                  (click)="toggleCurrentSkill(skill)"
+                >
+                  {{ skill }}
+                </button>
+              }
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="customCurrentSkill">Add another skill</label>
+            <input
+              #customSkillInput
+              id="customCurrentSkill"
+              type="text"
+              placeholder="Enter a skill..."
+              (keydown.enter)="$event.preventDefault(); addCustomCurrentSkill(customSkillInput.value); customSkillInput.value=''">
+
+          </div>
+
+          <div class="form-group">
+            <label for="skillProficiency">Proficiency Level</label>
+            <select id="skillProficiency">
+              <option value="">Select proficiency level</option>
+              <option value="BEGINNER">Beginner</option>
+              <option value="INTERMEDIATE">Intermediate</option>
+              <option value="ADVANCED">Advanced</option>
+              <option value="EXPERT">Expert</option>
+            </select>
+          </div>
+        
+        </div>
+
+        <!-- SECTION 2: SKILLS TO DEVELOP -->
+        <div class="skills-section">
+
+          <h3>2. Skills to Develop</h3>
+
+          <p class="section-description">
+            Which skills would you like to learn or improve?
+          </p>
+
+          <div class="skill-options">
+            @for (skill of selectedLearningSkills; track skill) {
+              <button
+                type="button"
+                class="skill-option selected"
+                (click)="toggleLearningSkill(skill)"
+              >
+                {{ skill }}
+                <span class="remove-skill">&times;</span>
+              </button>
+            }
+
+            @for (skill of learningSkillOptions; track skill) {
+              @if (!selectedLearningSkills.includes(skill)) {
+                <button
+                  type="button"
+                  class="skill-option"
+                  (click)="toggleLearningSkill(skill)"
+                >
+                  {{ skill }}
+                </button>
+              }
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="customLearningSkill">Add another learning goal</label>
+            <input
+              #customLearningSkillInput
+              id="customLearningSkill"
+              type="text"
+              placeholder="Enter a skill you want to develop"
+              (keydown.enter)="$event.preventDefault(); addCustomLearningSkill(customLearningSkillInput.value); customLearningSkillInput.value; ">
+          </div>
+
+        </div>
+
+        <!-- SECTION 3: AREAS OF INTEREST -->
+        <div class="skills-section">
+
+          <h3>3. Areas of Interest</h3>
+
+          <p class="section-description">
+            Which subjects, industries or fields interest you?
+          </p>
+
+          <div class="skill-options">
+            @for (interest of selectedInterests; track interest) {
+              <button
+                type="button"
+                class="skill-option selected"
+                (click)="toggleInterest(interest)"
+              >
+                {{ interest }}
+                <span class="remove-skill">&times;</span>
+              </button>
+            }
+
+            @for (interest of interestOptions; track interest) {
+              @if (!selectedInterests.includes(interest)) {
+                <button
+                  type="button"
+                  class="skill-option"
+                  (click)="toggleInterest(interest)"
+                >
+                  {{ interest }}
+                </button>
+              }
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="customInterest">Add another interest</label>
+            <input
+              #customInterestInput
+              id="customInterest"
+              type="text"
+              placeholder="Enter another area of interest..."
+              (keydown.enter)="$event.preventDefault(); addCustomInterest(customInterestInput.value); customInterestInput.value=''">
+          </div>
+
+        </div>
+
+        <!-- SECTION 4: SKILLS OFFERED -->
+        <div class="skills-section">
+
+          <h3>4. Skills Offered</h3>
+
+          <p class="section-description">
+            @if (selectedRole === 'STUDENT') {
+              Which skills are you comfortable sharing with other students?
+            } @else if (selectedRole === 'MENTOR') {
+              Which skills are you willing to teach or provide mentorship in?
+            } @else {
+              Which skills can you offer specialised guidance or consultation in?
+            }
+          </p>
+
+          <div class="skill-options">
+            @for (skill of selectedOfferedSkills; track skill) {
+              <button
+                type="button"
+                class="skill-option selected"
+                (click)="toggleOfferedSkill(skill)"
+              >
+                {{ skill }}
+                <span class="remove-skill">&times;</span>
+              </button>
+            }
+
+            @for (skill of offeredSkillOptions; track skill) {
+              @if (!selectedOfferedSkills.includes(skill)) {
+                <button
+                  type="button"
+                  class="skill-option"
+                  (click)="toggleOfferedSkill(skill)"
+                >
+                  {{ skill }}
+                </button>
+              }
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="customOfferedSkill">Add another offered skill</label>
+            <input
+              #customOfferedSkillInput
+              id="customOfferedSkill"
+              type="text"
+              placeholder="Enter another skill you can share"
+              (keydown.enter)="$event.preventDefault(); addCustomOfferedSkill(customOfferedSkillInput.value); customOfferedSkillInput.value">
+          </div>
+
+        </div>
+
+
+        <!-- Navigation Buttons -->
+        <div class="step-navigation">
+
+          <button
+            type="button"
+            class="back-button"
+            (click)="goToPreviousStep()">
+            ← Back
+          </button>
+
+          <button
             type="submit"
             class="register-button"
             [disabled]="isSubmitting">
-            <!-- Create Account -->
             {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
           </button>
 

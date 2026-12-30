@@ -33,6 +33,58 @@ export class Register {
   registrationSuccess = '';
   registrationError = '';
 
+  currentSkillOptions = [
+  'HTML',
+  'CSS',
+  'JavaScript',
+  'Python',
+  'Data Analysis',
+  'Graphic Design',
+  'Communication',
+  'Project Management'
+  ];
+
+  selectedCurrentSkills: string[] = [];
+
+  learningSkillOptions = [
+  'Web Development',
+  'Python',
+  'Machine Learning',
+  'UI/UX Design',
+  'Public Speaking',
+  'Leadership',
+  'Entrepreneurship',
+  'Research'
+  ];
+
+  selectedLearningSkills: string[] = [];
+
+interestOptions = [
+  'Technology',
+  'Education',
+  'Business',
+  'Science',
+  'Research',
+  'Healthcare',
+  'Agriculture',
+  'Creative Arts'
+];
+
+selectedInterests: string[] = [];
+
+offeredSkillOptions = [
+  'Programming',
+  'Web Development',
+  'Graphic Design',
+  'Data Analysis',
+  'Communication',
+  'Leadership',
+  'Research',
+  'Project Management'
+];
+
+selectedOfferedSkills: string[] = [];
+
   registerForm = new FormGroup({
 
     // Common fields
@@ -120,40 +172,92 @@ selectRole(role: UserRole) {
 }
 
 // Move to the next registration step
+
 goToNextStep() {
 
-  if (
-    this.registerForm.controls.fullName.invalid ||
-    this.registerForm.controls.username.invalid ||
-    this.registerForm.controls.email.invalid ||
-    this.registerForm.controls.password.invalid ||
-    this.registerForm.controls.confirmPassword.invalid
-  ) {
-    this.registerForm.controls.fullName.markAsTouched();
-    this.registerForm.controls.username.markAsTouched();
-    this.registerForm.controls.email.markAsTouched();
-    this.registerForm.controls.password.markAsTouched();
-    this.registerForm.controls.confirmPassword.markAsTouched();
+  // STEP 1: Validate account details
+  if (this.currentStep === 1) {
 
-    return;
+    const accountControls = [
+      this.registerForm.controls.fullName,
+      this.registerForm.controls.username,
+      this.registerForm.controls.email,
+      this.registerForm.controls.password,
+      this.registerForm.controls.confirmPassword
+    ];
+
+    const accountInvalid = accountControls.some(
+      control => control.invalid
+    );
+
+    if (accountInvalid) {
+      accountControls.forEach(control => control.markAsTouched());
+      return;
+    }
+
+    const { password, confirmPassword } = this.registerForm.value;
+
+    if (password !== confirmPassword) {
+      this.registerForm.controls.confirmPassword.setErrors({
+        passwordMismatch: true
+      });
+
+      return;
+    }
   }
 
-  const { password, confirmPassword } = this.registerForm.value;
+  // STEP 2: Validate role-specific information
+  else if (this.currentStep === 2) {
 
-  if (password !== confirmPassword) {
-    this.registerForm.controls.confirmPassword.setErrors({
-      passwordMismatch: true
-    });
+    const controls = this.registerForm.controls;
 
-    return;
+    let roleControls;
+
+    if (this.selectedRole === 'STUDENT') {
+      roleControls = [
+        controls.institution,
+        controls.programme,
+        controls.studyLevel
+      ];
+    }
+
+    else if (this.selectedRole === 'MENTOR') {
+      roleControls = [
+        controls.profession,
+        controls.organisation,
+        controls.yearsExperience
+      ];
+    }
+
+    else {
+      roleControls = [
+        controls.expertiseArea,
+        controls.specialisation
+      ];
+    }
+
+    const roleInvalid = roleControls.some(
+      control => control.invalid
+    );
+
+    if (roleInvalid) {
+      roleControls.forEach(control => control.markAsTouched());
+      return;
+    }
   }
 
-  this.currentStep = 2;
+  // Move forward, without exceeding Step 3
+  if (this.currentStep < 3) {
+    this.currentStep++;
+  }
 }
+
 
 // Return to the previous registration step
 goToPreviousStep() {
-  this.currentStep = 1;
+  if (this.currentStep > 1) {
+    this.currentStep--;
+  }
 }
 
   // Apply validation to the fields belonging to the selected role
@@ -207,6 +311,122 @@ goToPreviousStep() {
     this.confirmPasswordVisible = !this.confirmPasswordVisible;
   }
 
+  toggleCurrentSkill(skill: string) {
+    if (this.selectedCurrentSkills.includes(skill)) {
+      this.selectedCurrentSkills =
+        this.selectedCurrentSkills.filter(item => item !== skill);
+    } else {
+      this.selectedCurrentSkills = [
+        ...this.selectedCurrentSkills,
+        skill
+      ];
+    }
+  }
+
+  toggleLearningSkill(skill: string) {
+  if (this.selectedLearningSkills.includes(skill)) {
+    this.selectedLearningSkills =
+      this.selectedLearningSkills.filter(item => item !== skill);
+  } else {
+    this.selectedLearningSkills = [
+      ...this.selectedLearningSkills,
+      skill
+    ];
+  }
+}
+
+toggleInterest(interest: string) {
+  if (this.selectedInterests.includes(interest)) {
+    this.selectedInterests =
+      this.selectedInterests.filter(item => item !== interest);
+  } else {
+    this.selectedInterests = [
+      ...this.selectedInterests,
+      interest
+    ];
+  }
+}
+
+toggleOfferedSkill(skill: string) {
+  if (this.selectedOfferedSkills.includes(skill)) {
+    this.selectedOfferedSkills =
+      this.selectedOfferedSkills.filter(item => item !== skill);
+  } else {
+    this.selectedOfferedSkills = [
+      ...this.selectedOfferedSkills,
+      skill
+    ];
+  }
+}
+
+  addCustomCurrentSkill(skill: string) {
+    const trimmedSkill = skill.trim();
+
+    if (!trimmedSkill) return;
+
+    const alreadySelected = this.selectedCurrentSkills.some(
+      item => item.toLowerCase() === trimmedSkill.toLowerCase()
+    );
+
+    if (!alreadySelected) {
+      this.selectedCurrentSkills = [
+        ...this.selectedCurrentSkills,
+        trimmedSkill
+      ];
+    }
+  }
+
+addCustomLearningSkill(skill: string) {
+  const trimmedSkill = skill.trim();
+
+  if (!trimmedSkill) return;
+
+  const alreadySelected = this.selectedLearningSkills.some(
+    item => item.toLowerCase() === trimmedSkill.toLowerCase()
+  );
+
+  if (!alreadySelected) {
+    this.selectedLearningSkills = [
+      ...this.selectedLearningSkills,
+      trimmedSkill
+    ];
+  }
+}
+
+addCustomInterest(interest: string) {
+  const trimmedInterest = interest.trim();
+
+  if (!trimmedInterest) return;
+
+  const alreadySelected = this.selectedInterests.some(
+    item => item.toLowerCase() === trimmedInterest.toLowerCase()
+  );
+
+  if (!alreadySelected) {
+    this.selectedInterests = [
+      ...this.selectedInterests,
+      trimmedInterest
+    ];
+  }
+}
+
+addCustomOfferedSkill(skill: string) {
+  const trimmedSkill = skill.trim();
+
+  if (!trimmedSkill) return;
+
+  const alreadySelected = this.selectedOfferedSkills.some(
+    item => item.toLowerCase() === trimmedSkill.toLowerCase()
+  );
+
+  if (!alreadySelected) {
+    this.selectedOfferedSkills = [
+      ...this.selectedOfferedSkills,
+      trimmedSkill
+    ];
+  }
+}
+
 onSubmit() {
   console.log('Create Account button triggered');
 
@@ -214,7 +434,7 @@ onSubmit() {
   console.log('Form validity:', this.registerForm.valid);
   console.log('Form errors:', this.registerForm.errors);
   
-  if (this.currentStep === 1) {
+  if (this.currentStep !== 3) {
     this.goToNextStep();
     return;
   }
@@ -255,7 +475,13 @@ const userData: any = {
   email: this.registerForm.controls.email.value,
   password: password,
   confirm_password: confirmPassword,
-  role: this.selectedRole
+  role: this.selectedRole,
+
+  // skills and interest information
+  current_skills: this.selectedCurrentSkills,
+  skills_to_develop: this.selectedLearningSkills,
+  interests: this.selectedInterests,
+  offered_skills: this.selectedOfferedSkills
 };
 
 // Add Student profile information
@@ -294,6 +520,12 @@ else if (this.selectedRole === 'EXPERT') {
     this.registerForm.controls.specialisation.value;
 }
 
+console.log('Skills and interests:', {
+  current_skills: this.selectedCurrentSkills,
+  skills_to_develop: this.selectedLearningSkills,
+  interests: this.selectedInterests,
+  skills_offered: this.selectedOfferedSkills
+});
 
   this.isSubmitting = true;
   this.registrationError = '';
