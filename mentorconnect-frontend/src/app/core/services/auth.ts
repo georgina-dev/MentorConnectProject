@@ -50,4 +50,11 @@ export class AuthService {
       `${this.apiUrl}me/`
     );
   }
+
+  updateProfile(profileData: any): Observable<any> {
+    return this.http.patch(
+      `${this.apiUrl}me/update/`,
+      profileData
+    );
+  }
 }

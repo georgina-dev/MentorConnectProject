@@ -153,6 +153,8 @@ class MentorProfile(models.Model):
 
     years_experience = models.PositiveIntegerField()
 
+    areas_of_expertise = models.TextField(blank=True)
+
     def __str__(self):
         return f"{self.user.username} - Mentor Profile"
 

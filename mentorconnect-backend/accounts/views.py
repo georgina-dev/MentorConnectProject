@@ -9,9 +9,11 @@ from rest_framework.permissions import IsAuthenticated
 
 from .serializers import (
     RegisterSerializer,
-    EmailTokenObtainPairSerializer
+    EmailTokenObtainPairSerializer,
+    ProfileUpdateSerializer
 )
 
+from .models import UserSkill, UserInterest
 
 class RegisterView(generics.CreateAPIView):
 
@@ -65,6 +67,34 @@ class CurrentUserView(APIView):
             'date_created': user.date_created
         }
 
+        # Skills and interests information
+
+        response_data['current_skills'] = list(
+            UserSkill.objects.filter(
+                user=user,
+                skill_type=UserSkill.SkillType.CURRENT
+            ).values_list('skill__name', flat=True)
+        )
+
+        response_data['skills_to_develop'] = list(
+            UserSkill.objects.filter(
+                user=user,
+                skill_type=UserSkill.SkillType.TO_DEVELOP
+            ).values_list('skill__name', flat=True)
+        )
+
+        response_data['skills_offered'] = list(
+            UserSkill.objects.filter(
+                user=user,
+                skill_type=UserSkill.SkillType.OFFERED
+            ).values_list('skill__name', flat=True)
+        )
+
+        response_data['interests'] = list(
+            UserInterest.objects.filter(
+                user=user
+            ).values_list('interest__name', flat=True)
+        )
         # Shared profile information
         common_profile = getattr(user, 'common_profile', None)
 
@@ -97,7 +127,8 @@ class CurrentUserView(APIView):
                 response_data['mentor_profile'] = {
                     'profession': profile.profession,
                     'organisation': profile.organisation,
-                    'years_experience': profile.years_experience
+                    'years_experience': profile.years_experience,
+                    'areas_of_expertise': profile.areas_of_expertise
                 }
 
         # Expert profile
@@ -114,3 +145,26 @@ class CurrentUserView(APIView):
 
         return Response(response_data)
 
+class ProfileUpdateView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def patch(self, request):
+
+        serializer = ProfileUpdateSerializer(
+            request.user,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response({
+                'message': 'Profile updated successfully.'
+            }, status=status.HTTP_200_OK)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )

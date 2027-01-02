@@ -34,21 +34,7 @@
           </span>
         </div>
 
-        <p class="profile-headline">
-
-          @if (role === 'student') {
-            {{ student.headline }}
-          }
-
-          @if (role === 'mentor') {
-            {{ mentor.headline }}
-          }
-
-          @if (role === 'expert') {
-            {{ expert.headline }}
-          }
-
-        </p>
+          <!-- headline was here -->
 
         <div class="profile-meta">
           <span>{{ location }}</span>
@@ -114,20 +100,6 @@
 
         </section>
 
-        <section class="profile-section">
-
-          <div class="section-heading">
-            <h2>Interests</h2>
-            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
-          </div>
-
-          <div class="profile-tags">
-            @for (item of student.interests; track item) {
-              <span>{{ item }}</span>
-            }
-          </div>
-
-        </section>
 
       }
 
@@ -149,21 +121,6 @@
               <p>{{ mentor.organisation }}</p>
               <span>{{ mentor.experience }} of experience</span>
             </div>
-          </div>
-
-        </section>
-
-        <section class="profile-section">
-
-          <div class="section-heading">
-            <h2>Mentorship Areas</h2>
-            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
-          </div>
-
-          <div class="profile-tags">
-            @for (item of mentor.expertise; track item) {
-              <span>{{ item }}</span>
-            }
           </div>
 
         </section>
@@ -192,44 +149,82 @@
 
         </section>
 
-        <section class="profile-section">
-
-          <div class="section-heading">
-            <h2>Areas of Expertise</h2>
-            <button type="button" class="section-edit" (click)="openEditProfile()">Edit</button>
-          </div>
-
-          <div class="profile-tags">
-            @for (item of expert.expertise; track item) {
-              <span>{{ item }}</span>
-            }
-          </div>
-
-        </section>
 
       }
 
+            <!-- Skills and Interests -->
+
+      <!-- Current Skills -->
+      <section class="profile-section">
+
+        <div class="section-heading">
+          <h2>Current Skills</h2>
+        </div>
+
+        <div class="profile-tags">
+          @for (item of currentSkills; track item) {
+            <span>{{ item }}</span>
+          } @empty {
+            <span>No current skills added yet.</span>
+          }
+        </div>
+
+      </section>
+
+      <!-- Skills to Develop -->
+      <section class="profile-section">
+
+        <div class="section-heading">
+          <h2>Skills to Develop</h2>
+        </div>
+
+        <div class="profile-tags">
+          @for (item of skillsToDevelop; track item) {
+            <span>{{ item }}</span>
+          } @empty {
+            <span>No learning goals added yet.</span>
+          }
+        </div>
+
+      </section>
+
+      <!-- Areas of Interest -->
+      <section class="profile-section">
+
+        <div class="section-heading">
+          <h2>Areas of Interest</h2>
+        </div>
+
+        <div class="profile-tags">
+          @for (item of interests; track item) {
+            <span>{{ item }}</span>
+          } @empty {
+            <span>No interests added yet.</span>
+          }
+        </div>
+
+      </section>
+
+      <!-- Skills Offered -->
+      <section class="profile-section">
+
+        <div class="section-heading">
+          <h2>Skills Offered</h2>
+        </div>
+
+        <div class="profile-tags">
+          @for (item of skillsOffered; track item) {
+            <span>{{ item }}</span>
+          } @empty {
+            <span>No skills offered yet.</span>
+          }
+        </div>
+
+      </section>
     </div>
 
     <!-- Side Column -->
     <aside class="profile-sidebar">
-
-      <section class="sidebar-card">
-
-        <h3>Profile Completion</h3>
-
-        <div class="completion-value">
-          <strong>75%</strong>
-          <span>Almost there!</span>
-        </div>
-
-        <div class="progress-track">
-          <div class="progress-fill"></div>
-        </div>
-
-        <p>Complete your profile to help others learn more about you.</p>
-
-      </section>
 
       <section class="sidebar-card">
 
@@ -247,7 +242,7 @@
 
         <div class="info-item">
           <span>Member Since</span>
-          <strong>November 2026</strong>
+          <strong>{{ memberSince || 'Not available' }}</strong>
         </div>
 
       </section>
@@ -301,10 +296,6 @@
           </textarea>
         </div>
 
-        <div class="form-group">
-          <label>Professional / Academic Headline</label>
-          <input type="text" [(ngModel)]="editForm.headline">
-        </div>
 
         <!-- Student Fields -->
         @if (role === 'student') {
@@ -356,7 +347,7 @@
 
             <div class="form-group">
               <label>Areas of Expertise</label>
-              <input type="text" [(ngModel)]="editForm.mentorExpertise">
+              <input type="text" [(ngModel)]="editForm.mentorAreasOfExpertise">
               <small>Separate each area with a comma.</small>
             </div>
           </div>
@@ -382,11 +373,6 @@
               <input type="text" [(ngModel)]="editForm.expertExperience">
             </div>
 
-            <div class="form-group">
-              <label>Areas of Expertise</label>
-              <input type="text" [(ngModel)]="editForm.expertExpertise">
-              <small>Separate each area with a comma.</small>
-            </div>
           </div>
         }
 

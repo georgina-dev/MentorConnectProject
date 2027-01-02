@@ -541,7 +541,10 @@ console.log('Skills and interests:', {
 
       console.log('Registration successful:', response);
     },
+  
+    // redirect to dashboard after successful registration
 
+    // error handling
     error: (error) => {
       this.isSubmitting = false;
 
